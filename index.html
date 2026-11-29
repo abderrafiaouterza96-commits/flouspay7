@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#047857">
+<title>FlousPay</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--tx:#1b2a26;--mu:#6b7a75;--br:#e1e8e5;--pr:#047857;--gold:#d4a017;--ok:#16a34a;--wa:#eab308;--er:#dc2626;--inp:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1715;--card:#18231f;--tx:#e8f0ed;--mu:#93a39d;--br:#27362f;--pr:#34d399;--gold:#f5c542;--inp:#101a17;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1715;--card:#18231f;--tx:#e8f0ed;--mu:#93a39d;--br:#27362f;--pr:#34d399;--gold:#f5c542;--inp:#101a17;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Roboto,Arial,sans-serif;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:12px 12px 40px}
+h1{font-size:1.2rem;margin:4px 0 10px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}.top h1{margin:4px 0 10px}.ctl{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.seg{display:flex;border:1px solid var(--pr);border-radius:10px;overflow:hidden}.seg button{border:0;background:transparent;color:var(--pr);padding:6px 10px;font-weight:700;cursor:pointer}.seg button.on{background:var(--pr);color:var(--bg)}
+.ic{background:var(--card);border:1px solid var(--br);border-radius:10px;padding:5px 10px;cursor:pointer;font-size:1.1rem}
+.bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+button,input,select{font:inherit;color:inherit}
+.btn{background:var(--pr);color:#fff;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600}
+.btn.g{background:transparent;color:var(--pr);border:1px solid var(--pr);padding:6px 10px;font-size:.85rem}
+.btn.d{background:transparent;color:var(--er);border:0;padding:4px 8px}
+.tabs{display:flex;background:var(--card);border:1px solid var(--br);border-radius:14px;padding:4px;gap:4px;margin-bottom:12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.tabs button{flex:1;border:0;background:transparent;padding:10px 2px;border-radius:10px;cursor:pointer;color:var(--mu);font-weight:600;font-size:.8rem}
+.tabs button.on{background:var(--pr);color:#fff}
+.card{background:var(--card);border:1px solid var(--br);border-radius:16px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--card);border:1px solid var(--br);border-radius:14px;padding:10px;text-align:center}
+.stat small{color:var(--mu);display:block;font-size:.75rem}.stat b{font-size:1rem;word-break:break-word}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px}.f .w{grid-column:1/-1}
+label{font-size:.8rem;color:var(--mu);display:block;margin-bottom:2px}
+input,select{width:100%;padding:9px;border:1px solid var(--br);border-radius:10px;background:var(--inp)}
+.pb{height:12px;background:var(--br);border-radius:99px;overflow:hidden;margin:8px 0}
+.pb i{display:block;height:100%;border-radius:99px;transition:width .3s,background .3s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--br);font-size:.92rem}
+.row:last-child{border:0}.mu{color:var(--mu);font-size:.8rem}
+.pie{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
+.pie svg{width:170px;height:170px;transform:rotate(-90deg)}
+.lg{flex:1;min-width:180px;font-size:.85rem}.lg div{display:flex;gap:6px;align-items:center;padding:2px 0}
+.lg i{width:10px;height:10px;border-radius:50%;flex:none}.lg b{margin-inline-start:auto}
+.sec{display:none}.sec.on{display:block}
+h2{font-size:1rem;margin:0 0 8px}
+dialog{border:1px solid var(--br);border-radius:14px;background:var(--card);color:var(--tx);width:min(92vw,460px)}
+textarea{width:100%;height:180px;direction:ltr;background:var(--inp);color:inherit;border:1px solid var(--br);border-radius:8px}
+.mi{display:flex;gap:6px;align-items:center;margin-top:8px}.mi input{width:90px}.mi select{flex:1;min-width:0}.mi .btn{white-space:nowrap}.btn.d.e{color:var(--pr)}dialog::backdrop{background:rgba(0,0,0,.45)}
+.hide .nm,.hide .stat b,.hide #pct,.hide .lg b,.hide #dl .row span b,.hide #dl .row>span.mu,.hide #inc,.hide #xT{filter:blur(7px)}
+.top{border-bottom:2px solid var(--gold);padding-bottom:4px;margin-bottom:8px}
+h1{display:flex;align-items:center;gap:8px;color:var(--pr)}
+.tabs button{font-size:.72rem;padding:10px 1px}
+.lm{position:relative}#bLg{font-weight:700;font-size:.9rem}
+.lml{position:absolute;inset-inline-end:0;top:calc(100% + 4px);background:var(--card);border:1px solid var(--br);border-radius:12px;padding:4px;z-index:20;min-width:170px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.lml button{display:block;width:100%;text-align:start;background:none;border:0;padding:9px 10px;border-radius:8px;cursor:pointer}.lml button.on{background:var(--pr);color:#fff}
+.qr{display:grid;grid-template-columns:84px 1fr auto;gap:6px;padding:8px 0;border-bottom:1px solid var(--br);align-items:center}.qr .qn{grid-column:1/-1}
+.rb{background:var(--er);color:#fff;width:100%;margin-top:10px}
+:root{--or:#f97316}
+main{padding-bottom:100px}
+.al{background:rgba(234,179,8,.18);border:1px solid var(--wa);border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:.9rem}.al.late{background:rgba(220,38,38,.15);border-color:var(--er)}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.ch{text-align:center;font-size:.7rem;color:var(--mu)}
+.cd{border:1px solid var(--br);border-radius:8px;min-height:54px;padding:3px 2px;text-align:center;font-size:.7rem;background:var(--card);overflow:hidden}.cd small{display:block;color:var(--mu)}.cd b{font-size:.68rem;word-break:break-all}
+.cd.ok{background:rgba(22,163,74,.2);border-color:var(--ok)}.cd.bad{background:rgba(220,38,38,.2);border-color:var(--er)}.cd.due{outline:2px solid var(--gold)}.cd.td{box-shadow:inset 0 0 0 2px var(--pr)}
+.lgd{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:.75rem}.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px}.lgd i.ok{background:var(--ok)}.lgd i.bad{background:var(--er)}
+.mic{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;border:2px solid var(--gold);background:linear-gradient(135deg,#10b981,#064e3b);color:#fff;font-size:1.5rem;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:30;cursor:pointer}
+.mic.on{background:var(--er);animation:pl 1s infinite}@keyframes pl{50%{box-shadow:0 0 0 12px rgba(220,38,38,.2)}}
+@media (prefers-reduced-motion:reduce){.mic.on{animation:none}}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));max-width:460px;margin:0 auto;background:var(--tx);color:var(--bg);padding:10px 14px;border-radius:12px;z-index:31;font-size:.9rem}.toast button{background:transparent;border:1px solid currentColor;color:inherit;border-radius:8px;padding:2px 8px;margin-inline-start:8px;cursor:pointer}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--br);border-radius:14px;padding:4px;margin-bottom:12px}.seg2 button{border:0;background:transparent;padding:10px 4px;border-radius:10px;font-weight:700;cursor:pointer;color:var(--mu)}
+.seg2 button.on[data-dm=owe]{background:var(--er);color:#fff}.seg2 button.on[data-dm=lent]{background:var(--ok);color:#fff}
+.df{border:2px solid var(--gold)}.df .big{font-size:1.5rem;font-weight:800;color:var(--pr);margin:4px 0}
+.sw{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.88rem;color:var(--tx)}.sw input{width:auto}
+.sk text{font-size:9px;fill:var(--tx);stroke:var(--card);stroke-width:3px;paint-order:stroke}.hide .sk text{filter:blur(5px)}
+[hidden]{display:none!important}
+.al.ok{background:rgba(22,163,74,.15);border-color:var(--ok)}.al .ic{float:inline-end;margin-inline-start:8px}.al .mi{margin-top:6px}
+#lock{position:fixed;inset:0;z-index:100;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+.dots{display:flex;gap:12px;min-height:16px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--pr)}.dots i.on{background:var(--pr)}
+.kp{display:grid;grid-template-columns:repeat(3,72px);gap:12px;direction:ltr}.kp button{height:64px;border-radius:50%;font-size:1.4rem;border:1px solid var(--br);background:var(--card);color:var(--tx);cursor:pointer}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+body.locked main,body.locked .mic,body.locked .toast{visibility:hidden}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><h1><img id="lg" alt="" width="30" height="30" style="border-radius:8px"><span data-i="title"></span></h1>
+<div class="ctl"><div class="lm"><button class="ic" id="bLg">🌐 <span id="lgc"></span></button><div class="lml" id="lgl" hidden></div></div><button class="ic" id="bEye">👁️</button><button class="ic" id="bTh">🌙</button></div></div>
+<div id="nt"></div>
+<nav class="tabs" id="tabs">
+<button data-t="b" class="on" data-i="tb"></button><button data-t="d" data-i="td"></button><button data-t="x" data-i="tx"></button><button data-t="g" data-i="tg"></button><button data-t="c" data-i="tc"></button><button data-t="s" data-i="ts"></button>
+</nav>
+
+<section class="sec on" id="s-b">
+<div id="al"></div>
+<div class="card"><label data-i="inc"></label><input type="number" id="inc" inputmode="decimal" min="0" placeholder="0"></div>
+<div class="f" style="margin-bottom:8px"><div class="w"><label data-i="month"></label><input type="month" id="mon"></div></div>
+<div class="grid"><div class="stat"><small data-i="sI"></small><b id="sI"></b></div><div class="stat"><small data-i="sE"></small><b id="sE"></b></div><div class="stat"><small data-i="sR"></small><b id="sR"></b></div></div>
+<div class="card" id="wl" style="margin-top:12px"></div>
+<div class="card" style="margin-top:12px"><div class="row" style="border:0;padding:0"><span data-i="use"></span><b id="pct"></b></div><div class="pb"><i id="pbar"></i></div><div class="mu" id="pmsg"></div></div>
+<div class="card" id="daily"></div>
+<div class="card" id="fc"></div>
+<div class="card" id="mm"></div>
+<div class="card" id="rule"></div>
+<div class="card" id="cp"></div>
+<div class="card"><div class="row" style="border:0;padding:0 0 8px"><h2 data-i="quick" style="margin:0"></h2><button class="ic" id="bQE" aria-label="edit">✏️</button></div><div class="bar" id="qb" style="margin:0"></div></div>
+<div class="card"><h2 data-i="addE"></h2>
+<form class="f" id="fe">
+<div><label data-i="amt"></label><input type="number" id="eA" required min="0.01" step="0.01" inputmode="decimal"></div>
+<div><label data-i="date"></label><input type="date" id="eD" required></div>
+<div class="w"><label data-i="cat"></label><div class="mi" style="margin-top:0"><select id="eC"></select><button type="button" class="btn g" data-nc="eC" data-i="newCat"></button></div></div>
+<div class="w"><label data-i="wal"></label><select id="eW"></select></div>
+<div class="w"><button class="btn" style="width:100%" data-i="add"></button></div>
+</form></div>
+<div class="card"><h2 data-i="pieH"></h2><div class="pie" id="pie"></div></div>
+<div class="card"><h2 data-i="skH"></h2><div id="sk"></div></div>
+<div class="card"><h2 data-i="monExp"></h2><div class="mi" style="margin:0 0 6px"><input id="qS" type="search" data-p="sQ" style="width:auto;flex:1"><select id="qF" style="flex:none;max-width:45%"></select></div><div id="el"></div></div>
+<button class="btn" id="bClose" style="width:100%;margin-bottom:12px" data-i="close"></button>
+<div class="card"><h2 data-i="arch"></h2><div id="ar"></div></div>
+</section>
+
+<section class="sec" id="s-d">
+<div class="seg2" id="dm"><button data-dm="owe" data-i="dmOwe"></button><button data-dm="lent" data-i="dmLent"></button></div>
+<div id="dtop"></div>
+<div class="card"><h2 id="hD"></h2>
+<form class="f" id="fd">
+<div class="w"><label data-i="dN"></label><input id="dN" required></div>
+<div><label id="lT"></label><input type="number" id="dT" required min="1" step="0.01" inputmode="decimal"></div>
+<div><label id="lP"></label><input type="number" id="dP" min="0" step="0.01" value="0" inputmode="decimal"></div>
+<div class="w"><label data-i="dO"></label><input id="dO"></div>
+<div class="w" id="dDuW"><label data-i="dDue"></label><input type="date" id="dDu"></div>
+<div class="w"><button class="btn" id="bAd" style="width:100%"></button></div>
+</form></div>
+<div id="dl"></div>
+</section>
+
+<section class="sec" id="s-x">
+<div class="card"><h2 data-i="addX"></h2>
+<form class="f" id="ff">
+<div><label data-i="xN"></label><input id="xN" required data-p="xPh"></div>
+<div><label data-i="amtS"></label><input type="number" id="xA" required min="0.01" step="0.01" inputmode="decimal"></div>
+<div class="w"><label data-i="cat"></label><div class="mi" style="margin-top:0"><select id="xC"></select><button type="button" class="btn g" data-nc="xC" data-i="newCat"></button></div></div>
+<div class="w"><label data-i="xDay"></label><input type="number" id="xD" min="1" max="31" step="1" inputmode="numeric" placeholder="—"></div>
+<div class="w"><label data-i="wal"></label><select id="xW"></select></div>
+<div class="w"><button class="btn" style="width:100%" data-i="save"></button></div>
+</form></div>
+<div class="card"><div id="xl"></div><div class="row"><b data-i="total"></b><b id="xT"></b></div>
+<button class="btn" id="bApply" style="width:100%;margin-top:8px" data-i="apply"></button></div>
+</section>
+
+<section class="sec" id="s-g"><div class="card"><h2 data-i="addG"></h2><form class="f" id="fg">
+<div class="w"><label data-i="gN"></label><input id="gN" required data-p="gPh"></div>
+<div><label data-i="gT"></label><input type="number" id="gT" required min="1" step="0.01" inputmode="decimal"></div>
+<div><label data-i="gS"></label><input type="number" id="gS" min="0" step="0.01" value="0" inputmode="decimal"></div>
+<div class="w"><button class="btn" style="width:100%" data-i="addGb"></button></div></form></div><div id="gl"></div></section>
+<section class="sec" id="s-c"><div class="card" id="cal"></div><div id="dueL"></div></section>
+<section class="sec" id="s-s">
+<div class="card"><h2 data-i="sCur"></h2><div class="mi" style="margin-top:0"><select id="sCur"></select><input id="sCurX" maxlength="6" dir="ltr" data-p="sCurX" style="width:140px"></div></div>
+<div class="card"><h2 data-i="sSp"></h2><div class="f"><div><label data-i="r1"></label><input type="number" id="sA" min="0" max="100" step="1" inputmode="numeric"></div><div><label data-i="r2"></label><input type="number" id="sB" min="0" max="100" step="1" inputmode="numeric"></div><div class="w"><label data-i="r3"></label><input type="number" id="sC" min="0" max="100" step="1" inputmode="numeric"></div></div>
+<div class="row"><b data-i="total"></b><b id="spT"></b></div><button class="btn" id="spB" style="width:100%" data-i="save"></button></div>
+<div class="card"><h2 data-i="sPay"></h2><select id="sPd"></select><div class="mu" data-i="sPayH" style="margin-top:6px"></div></div>
+<div class="card"><h2 data-i="capH"></h2><div class="mu" data-i="capHint"></div><div id="capL"></div></div>
+<div class="card"><h2 data-i="pinH"></h2><div class="mu" id="pinS" style="margin-bottom:6px"></div>
+<div id="pCurW" hidden><label data-i="pinCur"></label><input type="password" id="pCur" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+<div class="f"><div><label data-i="pinNew"></label><input type="password" id="pN" inputmode="numeric" maxlength="4" autocomplete="off"></div><div><label data-i="pinCfm"></label><input type="password" id="pC" inputmode="numeric" maxlength="4" autocomplete="off"></div></div>
+<div class="mi"><button class="btn" id="pOn" data-i="pinOn"></button><button class="btn" id="pChg" data-i="pinChg" hidden></button><button class="btn g" id="pOff" data-i="pinOff" hidden></button></div>
+<div class="mu" data-i="pinNote" style="margin-top:6px"></div></div>
+<div class="card"><h2 data-i="sData"></h2><div class="bar" style="margin:0"><button class="btn g" id="bCsv" data-i="csv"></button><button class="btn g" id="bBak" data-i="bak"></button><button class="btn g" id="bRes" data-i="res"></button></div><input type="file" id="fRes" accept=".json,application/json" hidden><button class="btn rb" id="bRst" data-i="rst"></button></div>
+</section>
+</main>
+<button class="mic" id="bMic">🎤</button><div class="toast" id="toast" hidden></div>
+<div id="lock" hidden><img id="lkI" width="64" height="64" alt="" style="border-radius:16px"><h2 id="lkT" data-i="pinEnter"></h2><div class="dots" id="lkD"></div><div class="mu" id="lkM" role="alert" style="min-height:1.2em"></div><div class="kp" id="kp"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><span></span><button data-k="0">0</button><button data-k="b" aria-label="⌫">⌫</button></div><button class="btn g" id="lkF" data-i="pinForgot"></button></div>
+<dialog id="dNC"><form id="fNC" class="f"><h2 class="w" data-i="newCat2"></h2>
+<div class="w"><label data-i="ncAr"></label><input id="ncAr" required></div>
+<div class="w"><label data-i="ncFr"></label><input id="ncFr" required dir="ltr"></div>
+<div class="w"><label data-i="ncG"></label><select id="ncG"></select></div>
+<div class="w mi"><button class="btn" data-i="save"></button><button type="button" class="btn g" id="ncX" data-i="cancel"></button></div></form></dialog>
+<dialog id="dEX"><form id="fEX" class="f"><h2 class="w" data-i="editX"></h2>
+<div class="w"><label data-i="xN"></label><input id="eXN" required></div>
+<div class="w"><label data-i="amtS"></label><input type="number" id="eXA" required min="0.01" step="0.01" inputmode="decimal"></div>
+<div class="w"><label data-i="cat"></label><div class="mi" style="margin-top:0"><select id="eXC"></select><button type="button" class="btn g" data-nc="eXC" data-i="newCat"></button></div></div>
+<div class="w"><label data-i="xDay"></label><input type="number" id="eXD" min="1" max="31" step="1" inputmode="numeric" placeholder="—"></div>
+<div class="w mi"><button class="btn" data-i="save"></button><button type="button" class="btn g" id="eXX" data-i="cancel"></button></div></form></dialog>
+<dialog id="dQ"><form id="fQ"><h2 data-i="qEdit"></h2><div id="qL"></div><div class="mi"><button type="button" class="btn g" id="qAdd" data-i="qAddB"></button></div><div class="mi"><button class="btn" data-i="save"></button><button type="button" class="btn g" id="qX" data-i="cancel"></button></div></form></dialog>
+<dialog id="dlg"><p id="dm" class="mu"></p><textarea id="ta" readonly></textarea><div style="margin-top:8px;text-align:end"><button class="btn" id="dc" data-i="closeB"></button></div></dialog>
+
+<script>
+const FR={"التقدية":"Courses / Alimentation","الكراء":"Loyer","السلف":"Crédit","الكراء/السلف":"Loyer / Crédit (ancien)","فواتير وتعبئة":"Factures & Recharge","طرونسبور/مازوط":"Transport / Carburant","صحة":"Santé","مناسبات":"Événements","مقهى وترفيه":"Café & Loisirs","تسديد ديون":"Remboursement Dettes","ادخار":"Épargne"};
+const D={
+title:["FlousPay","FlousPay"],csv:["تصدير CSV","Exporter CSV"],bak:["حفظ نسخة احتياطية","Sauvegarder"],res:["استعادة نسخة","Restaurer"],
+tb:["الميزانية","Budget"],td:["الديون","Dettes"],tx:["الالتزامات","Charges fixes"],tg:["أهداف الادخار","Épargne"],
+inc:["الدخل الشهري ({c})","Revenu mensuel ({c})"],month:["الشهر","Mois"],sI:["الدخل","Revenu"],sE:["المصاريف","Dépenses"],sR:["المتبقي","Reste"],
+use:["نسبة الاستهلاك","Taux de dépense"],m1:["وضعك المالي جيد","Situation saine"],m2:["انتبه: وصلت 75% من دخلك","Attention : 75 % du revenu atteint"],m3:["⚠️ تجاوزت 90% من دخلك","⚠️ Plus de 90 % du revenu dépensé"],
+quick:["إدخال سريع","Saisie rapide"],q1:["☕ قهوة 12","☕ Café 12"],q2:["🚕 طاكسي 15","🚕 Taxi 15"],q3:["📱 تعبئة 20","📱 Recharge 20"],n1:["قهوة","Café"],n2:["طاكسي","Taxi"],n3:["تعبئة","Recharge"],
+addE:["إضافة مصروف","Ajouter une dépense"],amt:["المبلغ ({c})","Montant ({c})"],amtS:["المبلغ","Montant"],date:["التاريخ","Date"],cat:["الفئة","Catégorie"],add:["إضافة","Ajouter"],
+pieH:["توزيع المصاريف","Répartition des dépenses"],noExp:["لا توجد مصاريف في هذا الشهر","Aucune dépense ce mois-ci"],monExp:["مصاريف الشهر","Dépenses du mois"],none:["لا شيء بعد","Rien pour l’instant"],
+close:["🔒 إغلاق الشهر وبدء شهر جديد","🔒 Clôturer le mois et démarrer un nouveau mois"],arch:["أرشيف الأشهر","Archives des mois"],noArch:["لا توجد تقارير مؤرشفة","Aucun rapport archivé"],
+cq1:["إغلاق شهر ","Clôturer le mois "],cq2:[" وحفظ تقريره في الأرشيف وبدء الشهر التالي؟"," et l’archiver ? Le mois suivant démarrera."],closed:["تم حفظ التقرير في الأرشيف ✅ وبدأ شهر جديد","Rapport archivé ✅ Nouveau mois démarré"],
+rule:["قاعدة","Règle"],r1:["الضروريات","Besoins"],r2:["الديون والادخار","Dettes & épargne"],r3:["المصاريف الشخصية","Dépenses perso"],
+ruleNo:["أدخل دخلك الشهري ليتم توزيعه تلقائياً","Saisissez votre revenu pour le répartir automatiquement"],over:["⚠️ تجاوزت الحد بـ","⚠️ Dépassement de"],
+daily:["الميزانية اليومية الآمنة","Budget quotidien sûr"],left:["المتبقي","Reste"],days:["يوم","jours"],dailyNo:["الميزانية اليومية متاحة للشهر الحالي أو القادم","Disponible pour le mois en cours ou à venir"],
+nec:["ضروريات","Besoins"],sv:["ديون/ادخار","Dettes/épargne"],pe:["شخصية","Perso"],of:["من","sur"],
+addD:["إضافة دين","Ajouter une dette"],dN:["الشخص أو المؤسسة","Personne ou organisme"],dT:["إجمالي الدين","Montant total"],dP:["المدفوع مسبقاً","Déjà payé"],dO:["ملاحظة (موعد الاستحقاق)","Note (échéance)"],addDb:["إضافة الدين","Ajouter la dette"],
+del:["حذف","Supprimer"],delD:["حذف هذا الدين؟","Supprimer cette dette ?"],remain:["المتبقي","Reste"],payPh:["دفعة","Paiement"],pay:["تسجيل دفعة","Enregistrer un paiement"],
+ifPay:["إذا دفعت شهرياً","Si vous payez par mois"],mths:["شهر","mois"],enter:["أدخل مبلغاً","Saisissez un montant"],paid:["✅ الدين مسدّد","✅ Dette soldée"],noDebt:["لا توجد ديون مسجلة 🎉","Aucune dette enregistrée 🎉"],
+addX:["إضافة التزام شهري","Ajouter une charge mensuelle"],xN:["الاسم","Nom"],xPh:["الكراء، الأنترنت، الدارت","Loyer, Internet, Crédit"],save:["حفظ","Enregistrer"],total:["المجموع","Total"],
+apply:["خصم التزامات هذا الشهر","Prélever les charges du mois"],noX:["لا توجد التزامات","Aucune charge fixe"],addFirst:["أضف التزاماً أولاً","Ajoutez d’abord une charge"],
+again:["تم خصم التزامات هذا الشهر من قبل. هل تريد خصمها مرة أخرى؟","Charges déjà prélevées ce mois-ci. Les prélever à nouveau ?"],applied:["تمت إضافة # التزامات ✅","# charges ajoutées ✅"],
+addG:["إضافة حصالة","Ajouter une cagnotte"],gN:["اسم الهدف","Nom de l’objectif"],gPh:["صندوق الطوارئ، عيد الأضحى","Fonds d’urgence, Aïd"],gT:["المبلغ المستهدف","Montant cible"],gS:["المدخر حالياً","Déjà épargné"],addGb:["إضافة الحصالة","Ajouter la cagnotte"],
+dep:["إيداع من الميزانية","Déposer depuis le budget"],amtPh:["مبلغ","Montant"],noG:["لا توجد حصالات بعد","Aucune cagnotte pour l’instant"],delG:["حذف هذه الحصالة؟","Supprimer cette cagnotte ?"],
+cur:["درهم","MAD"],newCat:["+ فئة جديدة","+ Nouvelle catégorie"],newCat2:["فئة جديدة","Nouvelle catégorie"],ncAr:["اسم الفئة بالعربية","Nom en arabe"],ncFr:["اسم الفئة بالفرنسية","Nom en français"],ncG:["القسم في قاعدة التوزيع","Section de la répartition"],g_nec:["ضروريات","Besoins"],g_sav:["ديون وادخار","Dettes & épargne"],g_per:["مصاريف شخصية","Dépenses perso"],cancel:["إلغاء","Annuler"],dup:["هذه الفئة موجودة مسبقاً","Cette catégorie existe déjà"],editX:["تعديل الالتزام","Modifier la charge"],copy:["انسخ المحتوى التالي واحفظه في ملف باسم","Copiez le contenu et enregistrez-le sous"],closeB:["إغلاق","Fermer"],bad:["ملف غير صالح","Fichier invalide"],
+restQ:["سيتم استبدال البيانات الحالية. متابعة؟","Les données actuelles seront remplacées. Continuer ?"],csvH:["التاريخ,الفئة,المبلغ ({c}),ملاحظة","Date,Catégorie,Montant ({c}),Note"],
+ts:["الإعدادات","Réglages"],sCur:["العملة","Devise"],sCurO:["أخرى…","Autre…"],sCurX:["رمز عملة مخصص","Symbole personnalisé"],sSp:["نسب الموزع الذكي","Répartition intelligente"],spErr:["يجب أن يكون المجموع 100%","Le total doit être égal à 100 %"],spOk:["تم حفظ النسب ✅","Répartition enregistrée ✅"],sPay:["يوم استلام الراتب","Jour de réception du salaire"],sPayH:["يبدأ شهرك المالي في هذا اليوم، ويُحسب منه المصروف اليومي الآمن","Votre mois financier démarre ce jour-là ; le budget quotidien en tient compte"],sData:["إدارة البيانات","Gestion des données"],rst:["تصفير جميع البيانات","Réinitialiser toutes les données"],rstQ:["سيتم حذف جميع بياناتك نهائياً. هل أنت متأكد؟","Toutes vos données seront supprimées définitivement. Êtes-vous sûr ?"],rstQ2:["تأكيد أخير: لا يمكن التراجع عن هذا الإجراء. متابعة؟","Dernière confirmation : action irréversible. Continuer ?"],rstD:["تم تصفير البيانات","Données réinitialisées"],qEdit:["تعديل الإدخال السريع","Modifier la saisie rapide"],qName:["الاسم","Nom"],qAddB:["+ زر جديد","+ Nouveau bouton"],qDef:["جديد","Nouveau"],tc:["التقويم","Calendrier"],calCap:["المبالغ تحت كل يوم بـ {c}","Montants sous chaque jour en {c}"],calLim:["الحد اليومي","Plafond quotidien"],calNoInc:["أدخل دخلك لتفعيل اللون الأحمر","Saisissez votre revenu pour activer le rouge"],lgNo:["يوم توفير","Jour sans dépense"],lgOver:["تجاوز الميزانية اليومية","Plafond quotidien dépassé"],lgDue:["استحقاق دين","Échéance de dette"],dueH:["مواعيد استحقاق الديون","Échéances des dettes"],noDue:["لا توجد مواعيد استحقاق","Aucune échéance"],dDue:["تاريخ الاستحقاق","Date d’échéance"],fcH:["توقع نهاية الشهر","Prévision de fin de mois"],fcAvg:["متوسط الصرف اليومي","Dépense quotidienne moyenne"],fcProj:["الصرف المتوقع بنهاية الشهر","Dépenses prévues en fin de mois"],fcOk:["👍 بهذه الوتيرة سيبقى لك فائض متوقع قدره","👍 À ce rythme, excédent prévu de"],fcBad:["⚠️ بهذه الوتيرة سيكون هناك عجز متوقع قدره","⚠️ À ce rythme, déficit prévu de"],fcNo:["أدخل دخلك الشهري لعرض التوقع","Saisissez votre revenu pour voir la prévision"],fcPast:["التوقع متاح للشهر الحالي فقط","Prévision disponible pour le mois en cours uniquement"],fcNote:["المتوسط يُحسب دون الالتزامات الثابتة، وتُضاف إليه الثابتة التي لم تُخصم بعد","Moyenne hors charges fixes ; les charges fixes non encore prélevées sont ajoutées"],dToday:["يستحق اليوم","Échéance aujourd’hui"],dTom:["يستحق غداً","Échéance demain"],dIn:["يستحق بعد # أيام","Échéance dans # jours"],dLate:["متأخر # يوم","En retard de # j"],sQ:["ابحث في المصاريف…","Rechercher une dépense…"],fAll:["كل الفئات","Toutes les catégories"],noMatch:["لا نتائج مطابقة","Aucun résultat"],vMic:["إدخال صوتي","Saisie vocale"],vListen:["🎤 أستمع… قل مثلاً: تقدية 120","🎤 J’écoute… dites par ex. : Café 15"],vNo:["متصفحك لا يدعم الإدخال الصوتي","Votre navigateur ne gère pas la saisie vocale"],vNoAmt:["لم أسمع مبلغاً، حاول مرة أخرى","Aucun montant entendu, réessayez"],vErr:["تعذر التعرف على الصوت","Reconnaissance vocale impossible"],vGuess:["(فئة تقديرية)","(catégorie estimée)"],vUndo:["↩️ تراجع","↩️ Annuler"],dmOwe:["ديون عليّ 🔴","Je dois 🔴"],dmLent:["مستحقات لي 🟢","On me doit 🟢"],dfH:["تاريخ التحرر من الديون","Date de liberté financière"],dfDone:["🎉 أنت متحرر من جميع الديون","🎉 Vous êtes libre de toute dette"],dfPayL:["المبلغ الشهري المخصص للسداد","Montant mensuel alloué au remboursement"],dfIn:["بعد حوالي # شهر","Dans environ # mois"],dfNeed:["أدخل المبلغ الشهري المخصص للسداد لحساب التاريخ","Saisissez le montant mensuel pour calculer la date"],snow:["ترتيب كرة الثلج: من الأصغر إلى الأكبر","Boule de neige : du plus petit au plus grand"],snowF:["🎯 ابدأ بهذا الدين","🎯 Commencez par cette dette"],dfEnd:["ينتهي تقريباً في","Soldée vers le"],dCong:["🎉 مبروك! سدّدت دين «#» بالكامل","🎉 Bravo ! Dette « # » entièrement remboursée"],lCong:["🎉 تم استلام كامل المبلغ من «#»","🎉 Montant intégralement reçu de « # »"],addL:["إضافة مستحق لي عند شخص","Ajouter une créance"],lT:["المبلغ المستحق لي","Montant qu’on me doit"],lP:["المستلم مسبقاً","Déjà reçu"],addLb:["إضافة المستحق","Ajouter la créance"],lRecv:["تسجيل استلام","Enregistrer un encaissement"],lPh:["مبلغ مستلم","Montant reçu"],lRem:["المتبقي عند الناس","Reste dû"],lNone:["لا توجد مستحقات مسجلة","Aucune créance enregistrée"],lDone:["تم استلام كامل المبلغ","Montant intégralement reçu"],delL:["حذف هذا المستحق؟","Supprimer cette créance ?"],lTot:["إجمالي ما لي عند الناس","Total qu’on me doit"],wH:["المحافظ","Portefeuilles"],wCash:["كاش 💵","Espèces 💵"],wBank:["البنك 💳","Banque 💳"],wCard:["بطاقة بنكية 💳","Carte bancaire 💳"],wal:["طريقة الدفع","Moyen de paiement"],wdPh:["مبلغ السحب","Montant du retrait"],wdB:["سحب كاش من البنك","Retirer du cash"],wdH:["سحوبات هذا الشهر","Retraits du mois"],skH:["مسار الراتب","Parcours du revenu"],skNo:["أضف دخلاً ومصاريف لعرض المخطط","Ajoutez revenu et dépenses pour voir le schéma"],mmH:["مقارنة مع الشهر الماضي","Comparaison avec le mois dernier"],mmThis:["هذا الشهر","Ce mois-ci"],mmLast:["الشهر الماضي (نفس الفترة)","Mois dernier (même période)"],mmFull:["الشهر الماضي كاملاً","Mois dernier (total)"],mmLess:["👏 مصاريفك أقل بـ # من الشهر الماضي","👏 Vos dépenses sont inférieures de # au mois dernier"],mmMore:["⚠️ مصاريفك أكثر بـ # من الشهر الماضي","⚠️ Vos dépenses dépassent de # celles du mois dernier"],mmSame:["مصاريفك مثل الشهر الماضي تقريباً","Vos dépenses sont stables par rapport au mois dernier"],mmNone:["لا توجد مصاريف في الشهر الماضي للمقارنة","Aucune dépense le mois dernier pour comparer"],capH:["سقف ميزانية كل فئة","Plafond par catégorie"],capHint:["حدد سقفاً شهرياً لكل فئة؛ اتركه 0 لعدم التحديد","Fixez un plafond mensuel par catégorie ; laissez 0 pour aucun"],capNo:["لم تحدد أي سقف بعد. يمكنك ذلك من الإعدادات","Aucun plafond défini. Réglez-les dans Réglages"],pinH:["قفل التطبيق برمز سري","Verrouillage par code PIN"],pinNew:["رمز جديد (4 أرقام)","Nouveau code (4 chiffres)"],pinCfm:["تأكيد الرمز","Confirmer le code"],pinCur:["الرمز الحالي","Code actuel"],pinOn:["تفعيل القفل","Activer le verrouillage"],pinChg:["تغيير الرمز","Changer le code"],pinOff:["إيقاف القفل","Désactiver le verrouillage"],pinIs:["القفل مفعّل ✅","Verrouillage activé ✅"],pinBad4:["أدخل 4 أرقام","Saisissez 4 chiffres"],pinMis:["الرمزان غير متطابقين","Les deux codes ne correspondent pas"],pinWrong:["الرمز غير صحيح","Code incorrect"],pinSet:["تم حفظ الرمز ✅","Code enregistré ✅"],pinGone:["تم إيقاف القفل","Verrouillage désactivé"],pinEnter:["أدخل الرمز السري","Saisissez votre code"],pinForgot:["نسيت الرمز؟","Code oublié ?"],pinForgotQ:["لإعادة ضبط الرمز يجب مسح كل بيانات التطبيق من هذا الجهاز. هل تريد المتابعة؟","Pour réinitialiser le code, toutes les données de l’application seront effacées sur cet appareil. Continuer ?"],pinWait:["محاولات كثيرة، انتظر 30 ثانية","Trop d’essais, attendez 30 secondes"],pinNote:["يحمي الخصوصية على هذا الجهاز فقط، وهو ليس تشفيراً للبيانات","Protège la confidentialité sur cet appareil ; ce n’est pas un chiffrement des données"],xDay:["يوم الخصم في الشهر (اختياري)","Jour de prélèvement du mois (optionnel)"],xDayT:["يُخصم يوم #","Prélevé le #"],afN:["✅ تم خصم # التزام ثابت تلقائياً:","✅ # charge(s) fixe(s) prélevée(s) automatiquement :"],bkMsg:["💾 مرّت # أيام دون نسخة احتياطية. احفظ نسخة الآن لحماية بياناتك.","💾 # jours sans sauvegarde. Enregistrez une copie pour protéger vos données."],bkNow:["حفظ نسخة الآن","Sauvegarder maintenant"],bkLater:["لاحقاً","Plus tard"]};
+const X={
+en:{csv:"Export CSV",bak:"Back up (JSON)",res:"Restore backup",tb:"Budget",td:"Debts",tx:"Fixed costs",tg:"Savings goals",inc:"Monthly income ({c})",month:"Month",sI:"Income",sE:"Spent",sR:"Left",use:"Spending rate",m1:"You're on track",m2:"Careful: 75% of income used",m3:"⚠️ Over 90% of income spent",quick:"Quick add",n1:"Coffee",n2:"Taxi",n3:"Top-up",addE:"Add expense",amt:"Amount ({c})",amtS:"Amount",date:"Date",cat:"Category",add:"Add",pieH:"Spending breakdown",noExp:"No expenses this month",monExp:"This month's expenses",none:"Nothing yet",close:"🔒 Close month and start a new one",arch:"Month archive",noArch:"No archived reports",cq1:"Close month ",cq2:" and archive its report? The next month will start.",closed:"Report archived ✅ New month started",rule:"Rule",r1:"Needs",r2:"Debts & savings",r3:"Personal spending",ruleNo:"Enter your income to split it automatically",over:"⚠️ Over by",daily:"Safe daily budget",left:"Left",days:"days",dailyNo:"Available for the current or a coming month",nec:"Needs",sv:"Debts/savings",pe:"Personal",of:"of",addD:"Add a debt",dN:"Person or lender",dT:"Total debt",dP:"Already paid",dO:"Note (due date)",addDb:"Add debt",del:"Delete",delD:"Delete this debt?",remain:"Remaining",payPh:"Payment",pay:"Record payment",ifPay:"If you pay monthly",mths:"months",enter:"Enter an amount",paid:"✅ Debt paid off",noDebt:"No debts recorded 🎉",addX:"Add a monthly cost",xN:"Name",xPh:"Rent, Internet, Loan",save:"Save",total:"Total",apply:"Deduct this month's costs",noX:"No fixed costs",addFirst:"Add a fixed cost first",again:"This month's costs were already deducted. Deduct again?",applied:"# costs added ✅",addG:"Add a savings jar",gN:"Goal name",gPh:"Emergency fund, Eid",gT:"Target amount",gS:"Already saved",addGb:"Add jar",dep:"Deposit from budget",amtPh:"Amount",noG:"No savings jars yet",delG:"Delete this jar?",newCat:"+ New category",newCat2:"New category",ncAr:"Name in Arabic",ncFr:"Name in French",ncG:"Section of the split rule",g_nec:"Needs",g_sav:"Debts & savings",g_per:"Personal spending",cancel:"Cancel",dup:"This category already exists",editX:"Edit fixed cost",copy:"Copy the content and save it as",closeB:"Close",bad:"Invalid file",restQ:"Current data will be replaced. Continue?",csvH:"Date,Category,Amount ({c}),Note",
+ts:"Settings",sCur:"Currency",sCurO:"Other…",sCurX:"Custom symbol",sSp:"Smart split",spErr:"The total must be 100%",spOk:"Split saved ✅",sPay:"Salary day",sPayH:"Your financial month starts on this day; the daily budget is counted from it",sData:"Data",rst:"Reset all data",rstQ:"All your data will be permanently deleted. Are you sure?",rstQ2:"Final confirmation: this cannot be undone. Continue?",rstD:"Data reset",qEdit:"Edit quick add",qName:"Name",qAddB:"+ New button",qDef:"New",tc:"Calendar",calCap:"Amounts under each day are in {c}",calLim:"Daily limit",calNoInc:"Enter your income to enable red days",lgNo:"No-spend day",lgOver:"Over daily budget",lgDue:"Debt due",dueH:"Debt due dates",noDue:"No due dates",dDue:"Due date",fcH:"End-of-month forecast",fcAvg:"Average daily spending",fcProj:"Projected spending by month end",fcOk:"👍 At this pace you will have an expected surplus of",fcBad:"⚠️ At this pace you will have an expected deficit of",fcNo:"Enter your monthly income to see the forecast",fcPast:"Forecast is available for the current month only",fcNote:"The average excludes fixed costs; fixed costs not yet deducted are added",dToday:"Due today",dTom:"Due tomorrow",dIn:"Due in # days",dLate:"Overdue by # days",sQ:"Search expenses…",fAll:"All categories",noMatch:"No matching results",vMic:"Voice input",vListen:"🎤 Listening… say e.g. Coffee 15",vNo:"Your browser does not support voice input",vNoAmt:"I did not hear an amount, try again",vErr:"Could not recognise speech",vGuess:"(estimated category)",vUndo:"↩️ Undo",dmOwe:"I owe 🔴",dmLent:"Owed to me 🟢",dfH:"Debt-free date",dfDone:"🎉 You are free of all debts",dfPayL:"Monthly amount for repayment",dfIn:"In about # months",dfNeed:"Enter the monthly repayment amount to calculate the date",snow:"Snowball order: smallest to largest",snowF:"🎯 Start with this debt",dfEnd:"Paid off around",dCong:"🎉 Congratulations! Debt “#” fully paid off",lCong:"🎉 Full amount received from “#”",addL:"Add money owed to me",lT:"Amount owed to me",lP:"Already received",addLb:"Add receivable",lRecv:"Record receipt",lPh:"Amount received",lRem:"Still owed",lNone:"No receivables recorded",lDone:"Full amount received",delL:"Delete this receivable?",lTot:"Total owed to me",wH:"Wallets",wCash:"Cash 💵",wBank:"Bank 💳",wCard:"Bank card 💳",wal:"Payment method",wdPh:"Withdrawal amount",wdB:"Withdraw cash from bank",wdH:"This month’s withdrawals",skH:"Income flow",skNo:"Add income and expenses to see the diagram",mmH:"Compared with last month",mmThis:"This month",mmLast:"Last month (same period)",mmFull:"Last month (total)",mmLess:"👏 Your spending is # lower than last month",mmMore:"⚠️ Your spending is # higher than last month",mmSame:"Your spending is about the same as last month",mmNone:"No spending last month to compare",capH:"Category budgets (monthly caps)",capHint:"Set a monthly cap per category; leave 0 for none",capNo:"No caps set yet. Set them in Settings",pinH:"PIN lock",pinNew:"New code (4 digits)",pinCfm:"Confirm code",pinCur:"Current code",pinOn:"Turn on lock",pinChg:"Change code",pinOff:"Turn off lock",pinIs:"Lock is on ✅",pinBad4:"Enter 4 digits",pinMis:"The codes do not match",pinWrong:"Wrong code",pinSet:"Code saved ✅",pinGone:"Lock turned off",pinEnter:"Enter your code",pinForgot:"Forgot code?",pinForgotQ:"To reset the code, all app data on this device will be erased. Continue?",pinWait:"Too many tries, wait 30 seconds",pinNote:"Protects privacy on this device only; it does not encrypt the data",xDay:"Day of the month to deduct (optional)",xDayT:"Deducted on day #",afN:"✅ # fixed cost(s) deducted automatically:",bkMsg:"💾 # days without a backup. Save a copy to protect your data.",bkNow:"Back up now",bkLater:"Later"},
+es:{csv:"Exportar CSV",bak:"Copia de seguridad (JSON)",res:"Restaurar copia",tb:"Presupuesto",td:"Deudas",tx:"Gastos fijos",tg:"Metas de ahorro",inc:"Ingreso mensual ({c})",month:"Mes",sI:"Ingresos",sE:"Gastos",sR:"Resto",use:"Porcentaje gastado",m1:"Tu situación va bien",m2:"Atención: has usado el 75 % de tus ingresos",m3:"⚠️ Has gastado más del 90 % de tus ingresos",quick:"Gasto rápido",n1:"Café",n2:"Taxi",n3:"Recarga",addE:"Añadir gasto",amt:"Importe ({c})",amtS:"Importe",date:"Fecha",cat:"Categoría",add:"Añadir",pieH:"Distribución de gastos",noExp:"Sin gastos este mes",monExp:"Gastos del mes",none:"Nada todavía",close:"🔒 Cerrar el mes y empezar uno nuevo",arch:"Archivo de meses",noArch:"Sin informes archivados",cq1:"¿Cerrar el mes ",cq2:" y archivar su informe? Empezará el mes siguiente.",closed:"Informe archivado ✅ Nuevo mes iniciado",rule:"Regla",r1:"Necesidades",r2:"Deudas y ahorro",r3:"Gastos personales",ruleNo:"Introduce tus ingresos para repartirlos automáticamente",over:"⚠️ Excedido en",daily:"Presupuesto diario seguro",left:"Resto",days:"días",dailyNo:"Disponible para el mes actual o próximos",nec:"Necesidades",sv:"Deudas/ahorro",pe:"Personal",of:"de",addD:"Añadir una deuda",dN:"Persona o entidad",dT:"Deuda total",dP:"Ya pagado",dO:"Nota (vencimiento)",addDb:"Añadir deuda",del:"Eliminar",delD:"¿Eliminar esta deuda?",remain:"Pendiente",payPh:"Pago",pay:"Registrar pago",ifPay:"Si pagas al mes",mths:"meses",enter:"Introduce un importe",paid:"✅ Deuda saldada",noDebt:"No hay deudas registradas 🎉",addX:"Añadir gasto mensual fijo",xN:"Nombre",xPh:"Alquiler, Internet, Préstamo",save:"Guardar",total:"Total",apply:"Descontar los gastos fijos del mes",noX:"Sin gastos fijos",addFirst:"Añade primero un gasto fijo",again:"Los gastos fijos de este mes ya se descontaron. ¿Descontarlos otra vez?",applied:"# gastos añadidos ✅",addG:"Añadir una hucha",gN:"Nombre de la meta",gPh:"Fondo de emergencia, Eid",gT:"Importe objetivo",gS:"Ya ahorrado",addGb:"Añadir hucha",dep:"Ingresar desde el presupuesto",amtPh:"Importe",noG:"Aún no hay huchas",delG:"¿Eliminar esta hucha?",newCat:"+ Nueva categoría",newCat2:"Nueva categoría",ncAr:"Nombre en árabe",ncFr:"Nombre en francés",ncG:"Sección de la regla de reparto",g_nec:"Necesidades",g_sav:"Deudas y ahorro",g_per:"Gastos personales",cancel:"Cancelar",dup:"Esta categoría ya existe",editX:"Editar gasto fijo",copy:"Copia el contenido y guárdalo como",closeB:"Cerrar",bad:"Archivo no válido",restQ:"Los datos actuales serán reemplazados. ¿Continuar?",csvH:"Fecha,Categoría,Importe ({c}),Nota",
+ts:"Ajustes",sCur:"Moneda",sCurO:"Otra…",sCurX:"Símbolo personalizado",sSp:"Reparto inteligente",spErr:"El total debe ser 100 %",spOk:"Reparto guardado ✅",sPay:"Día de cobro del salario",sPayH:"Tu mes financiero empieza ese día; el presupuesto diario se calcula desde él",sData:"Gestión de datos",rst:"Borrar todos los datos",rstQ:"Se eliminarán todos tus datos de forma permanente. ¿Seguro?",rstQ2:"Última confirmación: no se puede deshacer. ¿Continuar?",rstD:"Datos borrados",qEdit:"Editar gasto rápido",qName:"Nombre",qAddB:"+ Nuevo botón",qDef:"Nuevo",tc:"Calendario",calCap:"Los importes bajo cada día están en {c}",calLim:"Límite diario",calNoInc:"Introduce tus ingresos para activar los días rojos",lgNo:"Día sin gastos",lgOver:"Presupuesto diario superado",lgDue:"Vencimiento de deuda",dueH:"Vencimientos de deudas",noDue:"Sin vencimientos",dDue:"Fecha de vencimiento",fcH:"Previsión de fin de mes",fcAvg:"Gasto diario medio",fcProj:"Gasto previsto a fin de mes",fcOk:"👍 A este ritmo tendrás un excedente previsto de",fcBad:"⚠️ A este ritmo tendrás un déficit previsto de",fcNo:"Introduce tus ingresos mensuales para ver la previsión",fcPast:"La previsión solo está disponible para el mes actual",fcNote:"La media excluye los gastos fijos; se suman los fijos aún no descontados",dToday:"Vence hoy",dTom:"Vence mañana",dIn:"Vence en # días",dLate:"Vencida hace # días",sQ:"Buscar gastos…",fAll:"Todas las categorías",noMatch:"Sin resultados",vMic:"Entrada por voz",vListen:"🎤 Escuchando… di por ej. Café 15",vNo:"Tu navegador no admite la entrada por voz",vNoAmt:"No oí ningún importe, inténtalo de nuevo",vErr:"No se pudo reconocer la voz",vGuess:"(categoría estimada)",vUndo:"↩️ Deshacer",dmOwe:"Yo debo 🔴",dmLent:"Me deben 🟢",dfH:"Fecha libre de deudas",dfDone:"🎉 Estás libre de todas las deudas",dfPayL:"Importe mensual para pagar deudas",dfIn:"En unos # meses",dfNeed:"Introduce el importe mensual para calcular la fecha",snow:"Bola de nieve: de menor a mayor",snowF:"🎯 Empieza por esta deuda",dfEnd:"Saldada hacia el",dCong:"🎉 ¡Enhorabuena! Deuda «#» pagada por completo",lCong:"🎉 Importe recibido por completo de «#»",addL:"Añadir dinero que me deben",lT:"Importe que me deben",lP:"Ya recibido",addLb:"Añadir cobro pendiente",lRecv:"Registrar cobro",lPh:"Importe recibido",lRem:"Pendiente de cobro",lNone:"No hay cobros pendientes",lDone:"Importe recibido por completo",delL:"¿Eliminar este cobro pendiente?",lTot:"Total que me deben",wH:"Carteras",wCash:"Efectivo 💵",wBank:"Banco 💳",wCard:"Tarjeta bancaria 💳",wal:"Método de pago",wdPh:"Importe de la retirada",wdB:"Retirar efectivo del banco",wdH:"Retiradas de este mes",skH:"Flujo del ingreso",skNo:"Añade ingresos y gastos para ver el diagrama",mmH:"Comparación con el mes pasado",mmThis:"Este mes",mmLast:"Mes pasado (mismo periodo)",mmFull:"Mes pasado (total)",mmLess:"👏 Tus gastos son # menores que el mes pasado",mmMore:"⚠️ Tus gastos son # mayores que el mes pasado",mmSame:"Tus gastos son casi iguales a los del mes pasado",mmNone:"No hubo gastos el mes pasado para comparar",capH:"Tope por categoría",capHint:"Fija un tope mensual por categoría; deja 0 para ninguno",capNo:"Aún no has fijado ningún tope. Hazlo en Ajustes",pinH:"Bloqueo con código PIN",pinNew:"Nuevo código (4 dígitos)",pinCfm:"Confirmar código",pinCur:"Código actual",pinOn:"Activar bloqueo",pinChg:"Cambiar código",pinOff:"Desactivar bloqueo",pinIs:"Bloqueo activado ✅",pinBad4:"Introduce 4 dígitos",pinMis:"Los códigos no coinciden",pinWrong:"Código incorrecto",pinSet:"Código guardado ✅",pinGone:"Bloqueo desactivado",pinEnter:"Introduce tu código",pinForgot:"¿Olvidaste el código?",pinForgotQ:"Para restablecer el código se borrarán todos los datos de la aplicación en este dispositivo. ¿Continuar?",pinWait:"Demasiados intentos, espera 30 segundos",pinNote:"Protege la privacidad solo en este dispositivo; no cifra los datos",xDay:"Día de cargo del mes (opcional)",xDayT:"Se carga el día #",afN:"✅ # gasto(s) fijo(s) cargado(s) automáticamente:",bkMsg:"💾 # días sin copia de seguridad. Guarda una copia para proteger tus datos.",bkNow:"Guardar copia ahora",bkLater:"Más tarde"},
+zh:{csv:"导出 CSV",bak:"备份 (JSON)",res:"恢复备份",tb:"预算",td:"债务",tx:"固定支出",tg:"储蓄目标",inc:"月收入（{c}）",month:"月份",sI:"收入",sE:"支出",sR:"剩余",use:"支出比例",m1:"财务状况良好",m2:"注意：已用掉 75% 的收入",m3:"⚠️ 已超过收入的 90%",quick:"快速记账",n1:"咖啡",n2:"打车",n3:"充值",addE:"添加支出",amt:"金额（{c}）",amtS:"金额",date:"日期",cat:"类别",add:"添加",pieH:"支出分布",noExp:"本月暂无支出",monExp:"本月支出",none:"暂无",close:"🔒 结算本月并开始新的一月",arch:"月度归档",noArch:"暂无归档报告",cq1:"结算 ",cq2:" 并归档报告？下个月将开始。",closed:"报告已归档 ✅ 新的一月已开始",rule:"规则",r1:"必要开支",r2:"债务与储蓄",r3:"个人开销",ruleNo:"输入收入即可自动分配",over:"⚠️ 超出",daily:"每日安全预算",left:"剩余",days:"天",dailyNo:"仅适用于当前或未来月份",nec:"必要",sv:"债务/储蓄",pe:"个人",of:"/",addD:"添加债务",dN:"个人或机构",dT:"债务总额",dP:"已还金额",dO:"备注（到期日）",addDb:"添加债务",del:"删除",delD:"删除这笔债务？",remain:"剩余",payPh:"还款",pay:"记录还款",ifPay:"如果每月还",mths:"个月",enter:"请输入金额",paid:"✅ 债务已还清",noDebt:"暂无债务 🎉",addX:"添加每月固定支出",xN:"名称",xPh:"房租、网费、贷款",save:"保存",total:"合计",apply:"扣除本月固定支出",noX:"暂无固定支出",addFirst:"请先添加固定支出",again:"本月固定支出已扣除过，要再扣一次吗？",applied:"已添加 # 项支出 ✅",addG:"添加存钱罐",gN:"目标名称",gPh:"应急基金、开斋节",gT:"目标金额",gS:"已存金额",addGb:"添加存钱罐",dep:"从预算存入",amtPh:"金额",noG:"还没有存钱罐",delG:"删除这个存钱罐？",newCat:"+ 新类别",newCat2:"新类别",ncAr:"阿拉伯语名称",ncFr:"法语名称",ncG:"所属分配类别",g_nec:"必要开支",g_sav:"债务与储蓄",g_per:"个人开销",cancel:"取消",dup:"该类别已存在",editX:"编辑固定支出",copy:"复制内容并保存为",closeB:"关闭",bad:"文件无效",restQ:"当前数据将被替换，继续吗？",csvH:"日期,类别,金额（{c}）,备注",
+ts:"设置",sCur:"货币",sCurO:"其他…",sCurX:"自定义符号",sSp:"智能分配比例",spErr:"总和必须为 100%",spOk:"比例已保存 ✅",sPay:"发薪日",sPayH:"财务月从这一天开始，每日安全预算据此计算",sData:"数据管理",rst:"清空所有数据",rstQ:"您的所有数据将被永久删除，确定吗？",rstQ2:"最后确认：此操作无法撤销，继续吗？",rstD:"数据已清空",qEdit:"编辑快速记账",qName:"名称",qAddB:"+ 新按钮",qDef:"新项目",tc:"日历",calCap:"每天下方的金额单位：{c}",calLim:"每日上限",calNoInc:"输入收入后才会显示红色日期",lgNo:"无支出日",lgOver:"超出每日预算",lgDue:"债务到期",dueH:"债务到期日",noDue:"暂无到期日",dDue:"到期日",fcH:"月底预测",fcAvg:"日均支出",fcProj:"预计月底总支出",fcOk:"👍 按此速度，预计月底结余",fcBad:"⚠️ 按此速度，预计月底赤字",fcNo:"输入月收入即可查看预测",fcPast:"仅可预测当前月份",fcNote:"平均值不含固定支出；尚未扣除的固定支出会另行计入",dToday:"今天到期",dTom:"明天到期",dIn:"# 天后到期",dLate:"已逾期 # 天",sQ:"搜索支出…",fAll:"全部类别",noMatch:"没有匹配结果",vMic:"语音输入",vListen:"🎤 正在聆听… 例如说：咖啡 15",vNo:"您的浏览器不支持语音输入",vNoAmt:"没有听到金额，请再试一次",vErr:"无法识别语音",vGuess:"（估计类别）",vUndo:"↩️ 撤销",dmOwe:"我欠的 🔴",dmLent:"别人欠我的 🟢",dfH:"还清债务日期",dfDone:"🎉 您已还清所有债务",dfPayL:"每月还款金额",dfIn:"约 # 个月后",dfNeed:"输入每月还款金额以计算日期",snow:"雪球法：从小到大排序",snowF:"🎯 先还这笔债务",dfEnd:"预计还清于",dCong:"🎉 恭喜！债务“#”已全部还清",lCong:"🎉 已收齐“#”的全部款项",addL:"添加别人欠我的钱",lT:"别人欠我的金额",lP:"已收到",addLb:"添加应收款",lRecv:"记录收款",lPh:"收到金额",lRem:"仍欠",lNone:"暂无应收款",lDone:"已全部收到",delL:"删除这笔应收款？",lTot:"别人欠我的总额",wH:"钱包",wCash:"现金 💵",wBank:"银行 💳",wCard:"银行卡 💳",wal:"支付方式",wdPh:"取款金额",wdB:"从银行取现金",wdH:"本月取款",skH:"收入流向",skNo:"添加收入和支出后可查看图表",mmH:"与上月对比",mmThis:"本月",mmLast:"上月（同期）",mmFull:"上月（全月）",mmLess:"👏 您的支出比上月少 #",mmMore:"⚠️ 您的支出比上月多 #",mmSame:"您的支出与上月基本持平",mmNone:"上月没有支出可供对比",capH:"各类别预算上限",capHint:"为每个类别设置每月上限，0 表示不限",capNo:"尚未设置上限，请在设置中添加",pinH:"PIN 码锁定",pinNew:"新密码（4 位数字）",pinCfm:"确认密码",pinCur:"当前密码",pinOn:"启用锁定",pinChg:"修改密码",pinOff:"关闭锁定",pinIs:"锁定已启用 ✅",pinBad4:"请输入 4 位数字",pinMis:"两次输入的密码不一致",pinWrong:"密码错误",pinSet:"密码已保存 ✅",pinGone:"锁定已关闭",pinEnter:"请输入密码",pinForgot:"忘记密码？",pinForgotQ:"重置密码将清除此设备上的所有应用数据，是否继续？",pinWait:"尝试次数过多，请等待 30 秒",pinNote:"仅保护此设备上的隐私，并不加密数据",xDay:"每月扣款日（可选）",xDayT:"每月 # 日扣款",afN:"✅ 已自动扣除 # 项固定支出：",bkMsg:"💾 已有 # 天没有备份。请保存一份副本以保护数据。",bkNow:"立即备份",bkLater:"稍后"},
+ma:{inc:"الخلاص الشهري ({c})",sI:"الخلاص",sE:"المصروف",sR:"لي بقى",use:"شحال خرجتي من الخلاص",m1:"الوضعية مزيانة",m2:"ركز: ستعملتي 75% د الخلاص",m3:"⚠️ فاتك 90% د الخلاص",quick:"زيد بسرعة",addE:"زيد مصروف",close:"🔒 سد الشهر وبدا شهر جديد",arch:"أرشيف الشهور",noArch:"ما كاين حتى تقرير",cq1:"واش بغيتي تسد شهر ",cq2:" وتحفظ التقرير؟ غادي يبدا الشهر الجاي.",closed:"تحفظ التقرير ✅ وبدا شهر جديد",rule:"قاعدة",r1:"الضروريات",r2:"الديون والحصالة",r3:"المصاريف ديالي",ruleNo:"دخل الخلاص الشهري باش نقسموه ليك",over:"⚠️ فتي الحد بـ",daily:"شحال بقى ليك فالنهار",left:"لي بقى",dailyNo:"كاين غير للشهر الحالي ولا الجاي",td:"السلف",tg:"الحصالة",sv:"ديون/حصالة",addD:"زيد سلف",dN:"شكون/فين",dT:"مجموع السلف",dP:"لي خلصتي",dO:"ملاحظة (وقت الخلاص)",addDb:"زيد السلف",del:"مسح",delD:"واش تمسح هاد السلف؟",remain:"لي باقي",pay:"سجل دفعة",ifPay:"إلا خلصتي كل شهر",mths:"شهر",enter:"دخل مبلغ",paid:"✅ السلف تخلص",noDebt:"ما عندك حتى سلف 🎉",addX:"زيد التزام شهري",xN:"السمية",xPh:"الكرا، الأنترنيت، السلف",save:"سجل",apply:"نقص التزامات هاد الشهر",noX:"ما كاين حتى التزام",addFirst:"زيد شي التزام قبل",again:"التزامات هاد الشهر تنقصو من قبل. واش بغيتي تنقصهم مرة أخرى؟",applied:"تزادو # التزامات ✅",addG:"زيد حصالة",gN:"سمية الهدف",gPh:"صندوق الطوارئ، العيد",gT:"المبلغ لي بغيتي توصل ليه",gS:"لي جمعتي حتى لدابا",addGb:"زيد الحصالة",dep:"حط من الميزانية",noG:"ما عندك حتى حصالة",delG:"واش تمسح هاد الحصالة؟",dup:"هاد الفئة كاينة من قبل",editX:"بدل الالتزام",bad:"الملف ماشي صالح",restQ:"الداتا الحالية غادي تتبدل. واش تكمل؟",sSp:"الموزع الذكي",spErr:"لازم المجموع يكون 100%",sPay:"نهار الخلاص",sPayH:"الشهر المالي ديالك كيبدا فهاد النهار، ومنو كنحسبو شحال بقى ليك فالنهار",sData:"تسيير الداتا",rst:"مسح كاع الداتا",rstQ:"غادي تتمسح كاع الداتا ديالك نهائيا. واش متأكد؟",rstQ2:"تأكيد أخير: ما كاين رجوع. واش تكمل؟",rstD:"تمسحات الداتا",qEdit:"بدل الإدخال السريع",tc:"التقويم",fcH:"شحال غادي يبقى ليك فنهاية الشهر",fcAvg:"المعدل اليومي د المصروف",fcProj:"المصروف المتوقع فآخر الشهر",fcOk:"👍 بهاد الوتيرة غادي يبقى ليك فايض د",fcBad:"⚠️ بهاد الوتيرة غادي يكون عندك نقص د",fcNo:"دخل الخلاص باش نحسبو ليك",fcPast:"التوقع كاين غير للشهر الحالي",dToday:"خاصك تخلص اليوم",dTom:"خاصك تخلص غدا",dIn:"خاصك تخلص من هنا # أيام",dLate:"فاتك بـ # يوم",sQ:"قلب فالمصاريف…",fAll:"كاع الفئات",noMatch:"ما لقيت والو",vMic:"إدخال بالصوت",vListen:"🎤 كنسمع ليك… قول مثلا: تقدية 120",vNo:"المتصفح ديالك ما كيدعمش الصوت",vNoAmt:"ما سمعتش شي مبلغ، عاود",vErr:"ما قدرتش نتعرف على الصوت",vGuess:"(فئة بالتقريب)",lgNo:"نهار بلا مصروف",lgOver:"فات الحد اليومي",dueH:"مواعيد الخلاص د السلف",noDue:"ما كاين حتى موعد",dDue:"نهار الخلاص",calNoInc:"دخل الخلاص باش يبان الأحمر",vUndo:"↩️ رجع",dmOwe:"السلف لي عليا 🔴",dmLent:"شنو خاصهم ليا 🟢",dfH:"نهار نتحرر من السلف",dfDone:"🎉 ما بقا عليك حتى سلف",dfPayL:"شحال غادي تخلص فالشهر",dfIn:"من هنا حوالي # شهر",dfNeed:"دخل شحال غادي تخلص فالشهر باش نحسبو النهار",snow:"كرة الثلج: من الصغير للكبير",snowF:"🎯 بدا بهاد السلف",dfEnd:"كيتخلص تقريبا فـ",dCong:"🎉 مبروك! خلصتي السلف د «#» كامل",lCong:"🎉 رجعو ليك الفلوس كاملين د «#»",addL:"زيد شي حاجة خاصها ترجع ليك",lT:"شحال خاصهم ليك",lP:"لي رجعو ليك",addLb:"زيد المستحق",lRecv:"سجل شنو رجعو ليك",lPh:"شحال رجعو",lRem:"باقي عندهم",lNone:"ما عندك حتى مستحق",lDone:"رجعو ليك كاع",delL:"واش تمسح هاد المستحق؟",lTot:"مجموع شنو خاصهم ليك",wH:"الحصائل",wCash:"كاش 💵",wBank:"البنكة 💳",wCard:"كارط د البنك 💳",wal:"كيفاش خلصتي",wdPh:"شحال سحبتي",wdB:"سحب كاش من البنكة",wdH:"السحوبات د هاد الشهر",skH:"فين مشا الخلاص",skNo:"زيد الخلاص والمصاريف باش يبان المخطط",mmH:"مقارنة مع الشهر الفايت",mmThis:"هاد الشهر",mmLast:"الشهر الفايت (نفس المدة)",mmFull:"الشهر الفايت كامل",mmLess:"👏 صرفتي بـ # أقل من الشهر الفايت",mmMore:"⚠️ صرفتي بـ # أكثر من الشهر الفايت",mmSame:"صرفتي تقريبا بحال الشهر الفايت",mmNone:"ما كان حتى مصروف الشهر الفايت للمقارنة",capH:"سقف كل فئة",capHint:"حط سقف شهري لكل فئة؛ خلي 0 إلا ما بغيتيش",capNo:"باقي ما حطيتي حتى سقف. دير هادشي من الإعدادات",pinH:"قفل التطبيق بالرمز السري",pinNew:"رمز جديد (4 أرقام)",pinOn:"فعّل القفل",pinChg:"بدل الرمز",pinOff:"وقف القفل",pinIs:"القفل خدام ✅",pinBad4:"دخل 4 أرقام",pinMis:"الرمزين ماشي بحال بحال",pinWrong:"الرمز غالط",pinSet:"تسجل الرمز ✅",pinGone:"تحيد القفل",pinEnter:"دخل الرمز السري",pinForgot:"نسيتي الرمز؟",pinForgotQ:"باش نعاودو نضبطو الرمز غادي تتمسح كاع الداتا د التطبيق فهاد الجهاز. واش تكمل؟",pinWait:"عاودتي بزاف، تسنى 30 ثانية",pinNote:"كيحمي الخصوصية فهاد الجهاز فقط، ماشي تشفير د الداتا",xDay:"نهار الخصم فالشهر (اختياري)",xDayT:"كيتخصم نهار #",afN:"✅ تخصمو # التزامات ثابتة بوحدهم:",bkMsg:"💾 دازو # أيام بلا نسخة احتياطية. سجل نسخة باش تحمي الداتا ديالك.",bkNow:"سجل نسخة دابا",bkLater:"من بعد"}};
+const KS=["التقدية","الكراء","السلف","الكراء/السلف","فواتير وتعبئة","طرونسبور/مازوط","صحة","مناسبات","مقهى وترفيه","تسديد ديون","ادخار"];
+const CNX={en:["Groceries / Food","Rent","Loan","Rent / Loan (old)","Bills & Top-ups","Transport / Fuel","Health","Events","Café & Leisure","Debt repayment","Savings"],es:["Compras / Comida","Alquiler","Préstamo","Alquiler / Préstamo (antiguo)","Facturas y recargas","Transporte / Gasolina","Salud","Eventos","Café y ocio","Pago de deudas","Ahorro"],zh:["买菜 / 餐饮","房租","贷款","房租 / 贷款（旧）","账单与话费","交通 / 油费","医疗","人情往来","咖啡与娱乐","还债","储蓄"]};
+const CATS=[["التقدية","#0f766e"],["الكراء","#6366f1"],["السلف","#a855f7"],["فواتير وتعبئة","#f59e0b"],["طرونسبور/مازوط","#0ea5e9"],["صحة","#ef4444"],["مناسبات","#ec4899"],["مقهى وترفيه","#8b5cf6"],["تسديد ديون","#64748b"]];
+const ALL0=CATS.concat([["ادخار","#10b981"],["الكراء/السلف","#818cf8"]]);const PAL=["#14b8a6","#f97316","#84cc16","#06b6d4","#d946ef","#a16207","#e11d48","#4f46e5"];
+const allCats=()=>ALL0.concat(S.custom.map((c,i)=>[c.key,PAL[i%PAL.length]]));
+const BASE={nec:["التقدية","الكراء","الكراء/السلف","فواتير وتعبئة","طرونسبور/مازوط","صحة"],sav:["تسديد ديون","ادخار","السلف"],per:["مناسبات","مقهى وترفيه"]};
+const DEBT="تسديد ديون",KEY="budget_mad_v1",UK="budget_ui";
+const QD=()=>[{id:"q1",nk:"n1",ic:"☕",amt:12,cat:"مقهى وترفيه"},{id:"q2",nk:"n2",ic:"🚕",amt:15,cat:"طرونسبور/مازوط"},{id:"q3",nk:"n3",ic:"📱",amt:20,cat:"فواتير وتعبئة"}];
+const dflt=()=>({income:0,exp:[],debts:[],fixed:[],applied:{},goals:[],archive:[],custom:[],quick:QD(),wd:[],lent:[],settings:{cur:"MAD",split:[60,20,20],pd:1,pay:0,snow:false,lw:"cash",caps:{}}});
+const mig=s=>{const f=x=>{if(x&&x.cat==="النقدية")x.cat="التقدية"};(s.exp||[]).forEach(f);(s.fixed||[]).forEach(f);
+(s.archive||[]).forEach(a=>{if(a.cats&&a.cats["النقدية"]!=null){a.cats["التقدية"]=(a.cats["التقدية"]||0)+a.cats["النقدية"];delete a.cats["النقدية"]}});
+if(!Array.isArray(s.custom))s.custom=[];if(!Array.isArray(s.quick))s.quick=QD();if(!Array.isArray(s.wd))s.wd=[];if(!Array.isArray(s.lent))s.lent=[];
+const st=Object.assign({cur:"MAD",split:[60,20,20],pd:1,pay:0,snow:false,lw:"cash",caps:{}},s.settings||{});if(!Array.isArray(st.split)||st.split.length!==3||st.split.some(x=>!(x>=0))||st.split.reduce((a,b)=>a+b,0)!==100)st.split=[60,20,20];st.pd=Math.min(31,Math.max(1,+st.pd||1));if(!st.cur)st.cur="MAD";if(!st.caps||typeof st.caps!=="object"||Array.isArray(st.caps))st.caps={};s.settings=st;return s};
+let S=dflt();try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+S=mig(S);
+let U={};try{U=JSON.parse(localStorage.getItem(UK))||{}}catch(e){}
+const LG=[["ar","العربية الفصحى","AR"],["ma","الدارجة المغربية","MA"],["fr","Français","FR"],["en","English","EN"],["es","Español","ES"],["zh","中文","ZH"]];
+let lang=LG.some(l=>l[0]===U.lang)?U.lang:"ar";
+const $=i=>document.getElementById(i);
+const curL=()=>{const c=S.settings.cur;return c==="MAD"&&(lang==="ar"||lang==="ma")?"درهم":c};
+const t=k=>{const d=D[k];if(!d)return k;let v=lang==="ar"?d[0]:lang==="fr"?d[1]:(X[lang]&&X[lang][k]);if(v==null)v=lang==="ma"?d[0]:(X.en[k]!=null?X.en[k]:d[1]);return v.replace(/\{c\}/g,curL())},
+cn=k=>{const c=S.custom.find(x=>x.key===k);if(c)return lang==="ar"||lang==="ma"?c.ar:c.fr;if(lang==="ar"||lang==="ma")return k;if(lang==="fr")return FR[k]||k;const i=KS.indexOf(k);return i>=0?CNX[lang][i]:FR[k]||k};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const su=()=>{try{localStorage.setItem(UK,JSON.stringify(U))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LOC={ar:"en-US",ma:"en-US",fr:"fr-FR",en:"en-US",es:"es-ES",zh:"zh-CN"};
+const fmt=n=>(+n||0).toLocaleString(LOC[lang],{maximumFractionDigits:2})+" "+curL();
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dd=m=>m===today().slice(0,7)?today():m+"-01";
+const gk=g=>BASE[g].concat(S.custom.filter(c=>c.grp===g).map(c=>c.key));
+const gsum=(l,g)=>{const k=gk(g);return l.filter(x=>k.includes(x.cat)).reduce((s,x)=>s+x.amount,0)};
+const dayTxt=n=>lang==="fr"?n+(n>1?" jours":" jour"):lang==="en"?n+(n>1?" days":" day"):lang==="es"?n+(n>1?" días":" día"):lang==="zh"?n+" 天":lang==="ma"?n+" يوم":(n===1?"يوم واحد":n===2?"يومين":n<=10?n+" أيام":n+" يوماً");
+const dailyTitle=n=>lang==="fr"?`${t("daily")} (pour ${dayTxt(n)} ${n>1?"restants":"restant"} dans le mois)`:lang==="en"?`${t("daily")} (for ${dayTxt(n)} left in the month)`:lang==="es"?`${t("daily")} (para ${dayTxt(n)} que ${n>1?"quedan":"queda"} del mes)`:lang==="zh"?`${t("daily")}（本月还剩 ${dayTxt(n)}）`:lang==="ma"?`${t("daily")} (لـ ${dayTxt(n)} باقيين فالشهر)`:`${t("daily")} (لـ ${dayTxt(n)} ${n===1?"متبقٍّ":n===2?"متبقيين":"متبقية"} في الشهر)`;
+let NC="eC",EXID=null;
+$("eD").value=today();$("mon").value=today().slice(0,7);
+
+function fillSel(){["eC","xC","eXC"].forEach(id=>{const s=$(id),v=s.value;s.innerHTML=CATS.concat(S.custom.map(c=>[c.key])).map(c=>`<option value="${c[0]}">${esc(cn(c[0]))}</option>`).join("");if(v)s.value=v})}
+function applyLang(){const h=document.documentElement;h.lang=lang;h.dir=lang==="ar"||lang==="ma"?"rtl":"ltr";
+document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=t(e.dataset.p));
+$("ncG").innerHTML=["nec","sav","per"].map(g=>`<option value="${g}">${t("g_"+g)} ${S.settings.split[["nec","sav","per"].indexOf(g)]}%</option>`).join("");fillSel();
+document.title="FlousPay";lgMenu();renderQuick();renderSet();$("bMic").title=t("vMic");fillW();$("capL").dataset.sig="";renderPin();renderNotes()}
+
+$("tabs").onclick=e=>{const k=e.target.dataset.t;if(!k)return;
+document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===k));
+document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id==="s-"+k))};
+
+function render(){
+const m=$("mon").value||today().slice(0,7);
+const list=S.exp.filter(x=>x.date.slice(0,7)===m).sort((a,b)=>b.date.localeCompare(a.date));
+const tot=list.reduce((s,x)=>s+x.amount,0),inc=+S.income||0,rem=inc-tot;
+if(document.activeElement!==$("inc"))$("inc").value=S.income||"";
+$("sI").textContent=fmt(inc);$("sE").textContent=fmt(tot);$("sR").textContent=fmt(rem);
+$("sR").style.color=rem<0?"var(--er)":"inherit";
+const p=inc>0?tot/inc*100:(tot>0?100:0);
+const col=p>90?"var(--er)":p>=75?"var(--wa)":"var(--ok)";
+$("pbar").style.width=Math.min(p,100)+"%";$("pbar").style.background=col;
+$("pct").textContent=p.toFixed(0)+"%";$("pct").style.color=col;
+$("pmsg").textContent=t(p>90?"m3":p>=75?"m2":"m1");
+// 60/20/20
+const SP=S.settings.split,G=[["r1",SP[0]/100,"nec"],["r2",SP[1]/100,"sav"],["r3",SP[2]/100,"per"]];
+$("rule").innerHTML="<h2>"+t("rule")+" "+SP.join("/")+"</h2>"+(inc>0?G.map(g=>{const a=inc*g[1],s=gsum(list,g[2]),q=s/a*100,c=q>100?"var(--er)":q>=80?"var(--wa)":"var(--ok)";
+return `<div class="row" style="border:0;padding:0"><span>${t(g[0])} ${Math.round(g[1]*100)}%</span><b class="nm" style="color:${c}">${fmt(s)} / ${fmt(a)}</b></div><div class="pb"><i style="width:${Math.min(q,100)}%;background:${c}"></i></div>${q>100?`<div class="mu" style="color:var(--er);margin-top:-4px">${t("over")} ${fmt(s-a)}</div>`:""}`}).join(""):`<span class="mu">${t("ruleNo")}</span>`);
+// daily
+const cur=today().slice(0,7),dim=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate(),PD=S.settings.pd;
+let days=m===cur?dim-new Date().getDate()+1:m>cur?dim:0,dr=rem;
+if(PD>1&&m===cur){const n=new Date(),y=n.getFullYear(),mo=n.getMonth(),cl=(yy,mm)=>Math.min(PD,new Date(yy,mm+1,0).getDate());
+let st=new Date(y,mo,cl(y,mo)),nx;if(n.getDate()>=st.getDate()){nx=new Date(y,mo+1,cl(y,mo+1))}else{nx=st;st=new Date(y,mo-1,cl(y,mo-1))}
+const sd=st.getFullYear()+"-"+String(st.getMonth()+1).padStart(2,"0")+"-"+String(st.getDate()).padStart(2,"0");
+days=Math.max(1,Math.round((nx-new Date(y,mo,n.getDate()))/864e5));dr=inc-S.exp.filter(x=>x.date>=sd).reduce((a,x)=>a+x.amount,0)}
+$("daily").innerHTML=days?`<div class="mu">${dailyTitle(days)}</div><div class="nm" style="font-size:1.6rem;font-weight:700;color:${dr>0?"var(--ok)":"var(--er)"}">${fmt(Math.max(dr,0)/days)}</div><div class="mu">${t("left")} <span class="nm">${fmt(dr)}</span> ÷ ${dayTxt(days)}</div>`:`<div class="mu">${t("dailyNo")}</div>`;
+// pie
+const by={};list.forEach(x=>by[x.cat]=(by[x.cat]||0)+x.amount);
+if(!tot){$("pie").innerHTML=`<span class="mu">${t("noExp")}</span>`}
+else{let off=0,svg='<svg viewBox="0 0 36 36">',lg='<div class="lg">';
+allCats().forEach(c=>{const v=by[c[0]];if(!v)return;const q=v/tot*100;
+svg+=`<circle cx="18" cy="18" r="15.9155" fill="none" stroke="${c[1]}" stroke-width="6" stroke-dasharray="${q} ${100-q}" stroke-dashoffset="${-off}"/>`;off+=q;
+lg+=`<div><i style="background:${c[1]}"></i><span>${esc(cn(c[0]))}</span><b>${fmt(v)} · ${q.toFixed(1)}%</b></div>`});
+$("pie").innerHTML=svg+"</svg>"+lg+"</div>"}
+const fl=filt(list);$("el").innerHTML=fl.length?fl.map(x=>`<div class="row"><div><b>${x.w==="cash"?"💵 ":x.w==="card"?"💳 ":""}${esc(cn(x.cat))}</b><div class="mu">${x.date}${x.note?" · "+esc(x.note):""}</div></div><div><span class="nm">${fmt(x.amount)}</span> <button class="btn d" data-xe="${x.id}">✕</button></div></div>`).join(""):`<span class="mu">${t(list.length?"noMatch":"none")}</span>`;
+$("ar").innerHTML=S.archive.length?S.archive.slice().reverse().map(a=>`<div class="row"><div><b>${a.month}</b><div class="mu">${t("nec")} ${fmt(a.nec)} · ${t("sv")} ${fmt(a.sav)} · ${t("pe")} ${fmt(a.per)}</div></div><div style="text-align:end"><span class="nm">${fmt(a.spent)}</span><div class="mu">${t("of")} <span class="nm">${fmt(a.income)}</span></div><button class="btn d" data-xa="${a.month}">✕</button></div></div>`).join(""):`<span class="mu">${t("noArch")}</span>`;
+// debts
+renderDebts();
+// fixed
+$("xl").innerHTML=S.fixed.length?S.fixed.map(x=>`<div class="row"><div><b>${esc(x.name)}</b><div class="mu">${esc(cn(x.cat))}${x.day>0?" · 📅 "+t("xDayT").replace("#",x.day):""}</div></div><div><span class="nm">${fmt(x.amount)}</span> <button class="btn d e" data-ex="${x.id}" aria-label="edit">✏️</button><button class="btn d" data-xf="${x.id}">✕</button></div></div>`).join(""):`<span class="mu">${t("noX")}</span>`;
+$("xT").textContent=fmt(S.fixed.reduce((s,x)=>s+x.amount,0));
+// goals
+$("gl").innerHTML=S.goals.length?S.goals.map(g=>{const q=Math.min(g.saved/g.target*100,100);return `<div class="card"><div class="row" style="border:0;padding:0"><b>${esc(g.name)}</b><button class="btn d" data-xg="${g.id}">${t("del")}</button></div><div class="pb"><i style="width:${q}%;background:${q>=100?"var(--ok)":"var(--pr)"}"></i></div><div class="row" style="border:0"><span class="nm">${fmt(g.saved)} / ${fmt(g.target)}</span><span class="mu">${q.toFixed(0)}%</span></div><div class="mi"><input type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="${t("amtPh")}" id="g${g.id}"><button class="btn" data-dep="${g.id}">${t("dep")}</button></div></div>`}).join(""):`<div class="card mu">${t("noG")}</div>`;
+renderExtra(m,list,tot,inc);
+}
+$("mon").onchange=render;
+$("inc").oninput=e=>{S.income=+e.target.value||0;save();render()};
+$("fe").onsubmit=e=>{e.preventDefault();S.exp.push({id:uid(),amount:+$("eA").value,cat:$("eC").value,date:$("eD").value,w:$("eW").value});$("eA").value="";save();render()};
+$("fd").onsubmit=e=>{e.preventDefault();(DM==="lent"?S.lent:S.debts).push({id:uid(),name:$("dN").value.trim(),total:+$("dT").value,paid:Math.min(+$("dP").value||0,+$("dT").value),note:$("dO").value.trim(),due:$("dDu").value||""});e.target.reset();$("dP").value=0;save();render()};
+$("ff").onsubmit=e=>{e.preventDefault();S.fixed.push(Object.assign({id:uid(),name:$("xN").value.trim(),amount:+$("xA").value,cat:$("xC").value,w:$("xW").value},fxX()));e.target.reset();save();render()};
+$("fg").onsubmit=e=>{e.preventDefault();S.goals.push({id:uid(),name:$("gN").value.trim(),target:+$("gT").value,saved:+$("gS").value||0});e.target.reset();save();render()};
+document.body.addEventListener("click",e=>{const x=e.target;
+if(x.dataset.nc){NC=x.dataset.nc;$("fNC").reset();$("dNC").showModal();return}
+if(x.dataset.ex){const f=S.fixed.find(y=>y.id===x.dataset.ex);if(!f)return;EXID=f.id;$("eXN").value=f.name;$("eXA").value=f.amount;fillSel();if(!$("eXC").querySelector('option[value="'+f.cat+'"]'))$("eXC").insertAdjacentHTML("afterbegin",`<option value="${esc(f.cat)}">${esc(cn(f.cat))}</option>`);$("eXC").value=f.cat;$("eXD").value=f.day||"";$("dEX").showModal();return}
+if(x.dataset.xe){S.exp=S.exp.filter(y=>y.id!==x.dataset.xe)}
+else if(x.dataset.xd){if(!confirm(t("delD")))return;S.debts=S.debts.filter(y=>y.id!==x.dataset.xd)}
+else if(x.dataset.xf){S.fixed=S.fixed.filter(y=>y.id!==x.dataset.xf)}
+else if(x.dataset.pay){const id=x.dataset.pay,d=S.debts.find(y=>y.id===id),v=+$("p"+id).value;if(!(v>0))return;
+const a=Math.min(v,Math.max(d.total-d.paid,0));if(a<=0)return;d.paid+=a;S.exp.push({id:uid(),amount:a,cat:DEBT,date:today(),note:d.name,w:S.settings.lw||"cash"});if(d.paid>=d.total-.005)celebrate(t("dCong").replace("#",d.name))}
+else if(x.dataset.qb){const q=S.quick.find(y=>y.id===x.dataset.qb);if(!q)return;S.exp.push({id:uid(),amount:q.amt,cat:q.cat,date:dd($("mon").value),note:qn(q),w:S.settings.lw||"cash"})}
+else if(x.dataset.xg){if(!confirm(t("delG")))return;S.goals=S.goals.filter(y=>y.id!==x.dataset.xg)}
+else if(x.dataset.xa){S.archive=S.archive.filter(y=>y.month!==x.dataset.xa)}
+else if(x.dataset.dep){const g=S.goals.find(y=>y.id===x.dataset.dep),v=+$("g"+g.id).value;if(!(v>0))return;g.saved+=v;S.exp.push({id:uid(),amount:v,cat:"ادخار",date:dd($("mon").value),note:g.name,w:S.settings.lw||"cash"})}
+else if(x.dataset.dm){DM=x.dataset.dm}
+else if(x.dataset.xl){if(!confirm(t("delL")))return;S.lent=S.lent.filter(y=>y.id!==x.dataset.xl)}
+else if(x.dataset.rcv){const id=x.dataset.rcv,d=S.lent.find(y=>y.id===id),v=+$("p"+id).value;if(!d||!(v>0))return;const a=Math.min(v,Math.max(d.total-d.paid,0));if(a<=0)return;d.paid+=a;if(d.paid>=d.total-.005)celebrate(t("lCong").replace("#",d.name))}
+else if(x.dataset.wd){const v=+$("wdA").value;if(!(v>0))return;S.wd.push({id:uid(),amount:v,date:dd($("mon").value)})}
+else if(x.dataset.xw){S.wd=S.wd.filter(y=>y.id!==x.dataset.xw)}
+else if(x.dataset.cm){const mm=$("mon").value||today().slice(0,7),d=new Date(+mm.slice(0,4),+mm.slice(5,7)-1+ +x.dataset.cm,1);$("mon").value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+else return;save();render()});
+document.body.addEventListener("input",e=>{const id=e.target.dataset.calc;if(!id)return;
+const d=S.debts.find(y=>y.id===id),r=Math.max(d.total-d.paid,0),v=+e.target.value,o=$("c"+id);
+o.textContent=r<=0?t("paid"):v>0?"→ "+Math.ceil(r/v)+" "+t("mths"):"→ "+t("enter")});
+$("bApply").onclick=()=>{if(!S.fixed.length)return alert(t("addFirst"));const m=$("mon").value||today().slice(0,7),todo=S.fixed.filter(x=>x.last!==m),all=S.applied[m]||!todo.length;
+if(all&&!confirm(t("again")))return;
+const arr=all?S.fixed:todo;arr.forEach(x=>{S.exp.push({id:uid(),amount:x.amount,cat:x.cat,date:dd(m),note:x.name,fx:true,w:x.w||"card"});if(!x.last||x.last<m)x.last=m});S.applied[m]=true;
+save();render();alert(t("applied").replace("#",arr.length))};
+$("bClose").onclick=()=>{const m=$("mon").value,l=S.exp.filter(x=>x.date.slice(0,7)===m);
+if(!confirm(t("cq1")+m+t("cq2")))return;
+const by={};l.forEach(x=>by[x.cat]=(by[x.cat]||0)+x.amount);
+S.archive=S.archive.filter(a=>a.month!==m).concat([{month:m,income:+S.income||0,spent:l.reduce((s,x)=>s+x.amount,0),nec:gsum(l,"nec"),sav:gsum(l,"sav"),per:gsum(l,"per"),cats:by}]).sort((a,b)=>a.month.localeCompare(b.month));
+const y=+m.slice(0,4),mo=+m.slice(5,7),n=new Date(y,mo,1);$("mon").value=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0");
+save();render();scrollTo(0,0);alert(t("closed"))};
+
+$("ncX").onclick=()=>$("dNC").close();
+$("fNC").onsubmit=e=>{e.preventDefault();const ar=$("ncAr").value.trim(),fr=$("ncFr").value.trim(),names=[];
+ALL0.forEach(c=>names.push(c[0],FR[c[0]]));S.custom.forEach(c=>names.push(c.ar,c.fr));
+if(names.some(n=>n&&(n===ar||n.toLowerCase()===fr.toLowerCase())))return alert(t("dup"));
+const key="c_"+uid();S.custom.push({key,ar,fr,grp:$("ncG").value});save();fillSel();$(NC).value=key;$("dNC").close();render()};
+$("eXX").onclick=()=>$("dEX").close();
+$("fEX").onsubmit=e=>{e.preventDefault();const f=S.fixed.find(y=>y.id===EXID);if(f){f.name=$("eXN").value.trim();f.amount=+$("eXA").value;f.cat=$("eXC").value;const dy=Math.min(31,Math.max(0,Math.floor(+$("eXD").value)||0)),td=today();f.day=dy;if(dy>0&&dy<=+td.slice(8,10)&&!(f.last&&f.last>=td.slice(0,7)))f.last=td.slice(0,7)}save();$("dEX").close();render()};
+// export / backup (works offline, no external dependency)
+function out(name,text,mime){try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+catch(e){$("dm").textContent=t("copy")+" "+name;$("ta").value=text;$("dlg").showModal()}}
+$("dc").onclick=()=>$("dlg").close();
+$("bCsv").onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+const rows=[t("csvH")].concat(S.exp.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>[x.date,q(cn(x.cat)),x.amount,q(x.note||"")].join(",")));
+out("flouspay-expenses.csv","\uFEFF"+rows.join("\n"),"text/csv")};
+$("bBak").onclick=()=>{out("flouspay-backup-"+today()+".json",JSON.stringify(S,null,1),"application/json");U.lastBak=today();su();renderNotes()};
+$("bRes").onclick=()=>$("fRes").click();
+$("fRes").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.exp)||!Array.isArray(j.debts))throw 0;
+if(!confirm(t("restQ")))return;S=mig(Object.assign(dflt(),j));U.lastBak=today();su();save();applyLang();render()}catch(x){alert(t("bad"))}};
+r.readAsText(f);e.target.value=""};
+
+// privacy + theme
+const isDark=()=>U.theme?U.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+function ui(){document.body.classList.toggle("hide",!!U.hide);if(U.theme)document.documentElement.dataset.theme=U.theme;$("bEye").textContent=U.hide?"🙈":"👁️";$("bTh").textContent=isDark()?"☀️":"🌙"}
+$("bEye").onclick=()=>{U.hide=!U.hide;su();ui()};
+$("bTh").onclick=()=>{U.theme=isDark()?"light":"dark";su();ui()};
+
+// language menu
+function lgMenu(){const c=LG.find(l=>l[0]===lang);$("lgc").textContent=c[2];$("lgl").innerHTML=LG.map(l=>`<button data-lg="${l[0]}" class="${l[0]===lang?"on":""}">${l[1]}</button>`).join("")}
+$("bLg").onclick=e=>{e.stopPropagation();$("lgl").hidden=!$("lgl").hidden};
+$("lgl").onclick=e=>{const l=e.target.dataset.lg;if(!l)return;lang=l;U.lang=l;su();$("lgl").hidden=true;applyLang();render()};
+document.addEventListener("click",e=>{if(!e.target.closest(".lm"))$("lgl").hidden=true});
+// quick-add customisation
+const catList=()=>CATS.map(c=>c[0]).concat(S.custom.map(c=>c.key));
+const qn=q=>q.name!=null?q.name:t(q.nk);
+function renderQuick(){$("qb").innerHTML=S.quick.length?S.quick.map(q=>`<button class="btn g" data-qb="${q.id}">${esc((q.ic?q.ic+" ":"")+qn(q)+" "+q.amt)}</button>`).join(""):`<span class="mu">${t("none")}</span>`}
+let QW=[];
+function qrows(){$("qL").innerHTML=QW.map((q,i)=>`<div class="qr"><input class="qn" value="${esc(qn(q))}" aria-label="${esc(t("qName"))}"><input class="qa" type="number" min="0.01" step="0.01" inputmode="decimal" value="${q.amt||""}" aria-label="${esc(t("amtS"))}"><select class="qc">${catList().map(k=>`<option value="${esc(k)}"${k===q.cat?" selected":""}>${esc(cn(k))}</option>`).join("")}</select><button type="button" class="btn d" data-qd="${i}">✕</button></div>`).join("")}
+function qsync(){document.querySelectorAll("#qL .qr").forEach((r,i)=>{if(!QW[i])return;QW[i].name=r.querySelector(".qn").value.trim();QW[i].nk=null;QW[i].amt=+r.querySelector(".qa").value||0;QW[i].cat=r.querySelector(".qc").value})}
+$("bQE").onclick=()=>{QW=S.quick.map(q=>Object.assign({},q));qrows();$("dQ").showModal()};
+$("qL").onclick=e=>{const i=e.target.dataset.qd;if(i==null)return;qsync();QW.splice(+i,1);qrows()};
+$("qAdd").onclick=()=>{qsync();QW.push({id:uid(),name:t("qDef"),amt:10,cat:CATS[0][0]});qrows()};
+$("qX").onclick=()=>$("dQ").close();
+$("fQ").onsubmit=e=>{e.preventDefault();qsync();S.quick=QW.filter(q=>q.name&&q.amt>0);save();$("dQ").close();renderQuick()};
+// settings
+const CURS=["MAD","EUR","USD","SAR","AED","GBP","CNY"];
+function spSum(){const v=["sA","sB","sC"].map(i=>+$(i).value||0),n=v.reduce((a,b)=>a+b,0);$("spT").textContent=n+"%";$("spT").style.color=n===100?"var(--ok)":"var(--er)";return v}
+function renderSet(){const c=S.settings;
+$("sCur").innerHTML=CURS.map(x=>`<option>${x}</option>`).join("")+`<option value="custom">${t("sCurO")}</option>`;
+const k=CURS.includes(c.cur);$("sCur").value=k?c.cur:"custom";$("sCurX").value=k?"":c.cur;
+["sA","sB","sC"].forEach((id,i)=>{$(id).value=c.split[i]});spSum();
+$("sPd").innerHTML=Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join("");$("sPd").value=c.pd}
+["sA","sB","sC"].forEach(i=>$(i).oninput=spSum);
+$("sCur").onchange=e=>{if(e.target.value!=="custom"){S.settings.cur=e.target.value;save();applyLang();render()}else $("sCurX").focus()};
+$("sCurX").onchange=e=>{const v=e.target.value.trim().slice(0,6);if(!v)return;S.settings.cur=v;save();applyLang();render()};
+$("spB").onclick=()=>{const v=spSum();if(v.reduce((a,b)=>a+b,0)!==100)return alert(t("spErr"));S.settings.split=v;save();applyLang();render();alert(t("spOk"))};
+$("sPd").onchange=e=>{S.settings.pd=+e.target.value||1;save();render()};
+$("bRst").onclick=()=>{if(!confirm(t("rstQ"))||!confirm(t("rstQ2")))return;S=mig(dflt());save();applyLang();render();alert(t("rstD"))};
+
+// ===== v5 extras: search, alerts, calendar, forecast, voice
+const nz=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064B-\u065F\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");
+const WL={ar:"ar",ma:"ar-MA",fr:"fr",en:"en",es:"es",zh:"zh-CN"};
+const isFx=x=>x.fx||S.fixed.some(f=>f.name===x.note&&f.amount===x.amount&&f.cat===x.cat);
+const dueK=d=>{if(!d.due)return null;const p=d.due.split("-");if(p.length!==3)return null;const n=new Date();return Math.round((new Date(+p[0],+p[1]-1,+p[2])-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
+const when=k=>k<0?t("dLate").replace("#",-k):k===0?t("dToday"):k===1?t("dTom"):t("dIn").replace("#",k);
+function fillQF(){const s=$("qF"),ks=allCats().map(c=>c[0]),sig=lang+ks.join("|");if(s.dataset.sig===sig)return;const v=s.value;s.dataset.sig=sig;
+s.innerHTML=`<option value="">${t("fAll")}</option>`+ks.map(k=>`<option value="${esc(k)}">${esc(cn(k))}</option>`).join("");s.value=ks.includes(v)?v:""}
+function filt(list){fillQF();const q=nz($("qS").value.trim()),f=$("qF").value;return list.filter(x=>(!f||x.cat===f)&&(!q||nz(cn(x.cat)+" "+(x.note||"")+" "+x.amount+" "+x.date).includes(q)))}
+$("qS").oninput=render;$("qF").onchange=render;
+document.body.addEventListener("change",e=>{const id=e.target.dataset.due;if(!id)return;const d=S.debts.find(y=>y.id===id);if(d){d.due=e.target.value||"";save();render()}});
+function renderAlerts(){const a=S.debts.filter(d=>d.total-d.paid>0).map(d=>({d,k:dueK(d)})).filter(o=>o.k!=null&&o.k<=3).sort((x,y)=>x.k-y.k);
+$("al").innerHTML=a.map(o=>`<div class="al${o.k<0?" late":""}">⏰ <b>${esc(o.d.name)}</b> — ${when(o.k)} · <span class="nm">${fmt(o.d.total-o.d.paid)}</span></div>`).join("")}
+function renderFc(m,list,tot,inc){const cur=today().slice(0,7);let h="<h2>"+t("fcH")+"</h2>";
+if(m!==cur)h+=`<span class="mu">${t("fcPast")}</span>`;
+else if(!(inc>0))h+=`<span class="mu">${t("fcNo")}</span>`;
+else{const n=new Date(),el=n.getDate(),dim=new Date(n.getFullYear(),n.getMonth()+1,0).getDate(),vr=list.filter(x=>!isFx(x)).reduce((a,x)=>a+x.amount,0),pend=S.applied[m]?0:S.fixed.filter(x=>x.last!==m).reduce((a,x)=>a+x.amount,0),avg=vr/el,proj=tot+avg*(dim-el)+pend,diff=inc-proj;
+const col=diff>=0?"var(--ok)":-diff<=inc*.1?"var(--or)":"var(--er)";
+h+=`<div class="row" style="border:0;padding:0"><span>${t("fcAvg")}</span><b class="nm">${fmt(avg)}</b></div><div class="row" style="border:0;padding:0"><span>${t("fcProj")}</span><b class="nm">${fmt(proj)}</b></div><div style="margin-top:8px;padding:10px;border-radius:12px;background:var(--bg);border:1px solid ${col};color:${col};font-weight:700">${t(diff>=0?"fcOk":"fcBad")} <span class="nm">${fmt(Math.abs(diff))}</span></div><div class="mu" style="margin-top:6px">${t("fcNote")}</div>`}
+$("fc").innerHTML=h}
+function renderCal(){const m=$("mon").value||today().slice(0,7),y=+m.slice(0,4),mo=+m.slice(5,7)-1,dim=new Date(y,mo+1,0).getDate(),inc=+S.income||0,lim=inc>0?inc/dim:0,td=today(),rtl=lang==="ar"||lang==="ma";
+const by={},vr={};S.exp.forEach(x=>{if(x.date.slice(0,7)!==m)return;by[x.date]=(by[x.date]||0)+x.amount;if(!isFx(x))vr[x.date]=(vr[x.date]||0)+x.amount});
+const first=S.exp.reduce((a,x)=>!a||x.date<a?x.date:a,"");
+const due={};S.debts.forEach(d=>{if(d.due&&d.due.slice(0,7)===m&&d.total-d.paid>0)(due[d.due]=due[d.due]||[]).push(d.name)});
+const f0=n=>n.toLocaleString(LOC[lang],{maximumFractionDigits:0});
+let h=`<div class="row" style="border:0;padding:0 0 8px"><button class="ic" data-cm="-1">${rtl?"›":"‹"}</button><b>${new Date(y,mo,1).toLocaleDateString(WL[lang],{month:"long",year:"numeric"})}</b><button class="ic" data-cm="1">${rtl?"‹":"›"}</button></div><div class="cg">`;
+for(let i=0;i<7;i++)h+=`<div class="ch">${new Date(2024,0,1+i).toLocaleDateString(WL[lang],{weekday:"short"})}</div>`;
+for(let i=0;i<(new Date(y,mo,1).getDay()+6)%7;i++)h+="<div></div>";
+for(let d=1;d<=dim;d++){const k=m+"-"+String(d).padStart(2,"0"),v=vr[k]||0;let c="cd";
+if(k<=td&&first&&k>=first){if(v===0)c+=" ok";else if(lim>0&&v>lim)c+=" bad"}
+if(k===td)c+=" td";if(due[k])c+=" due";
+h+=`<div class="${c}"${due[k]?` title="${esc(due[k].join(", "))}"`:""}><small>${d}${due[k]?" 📌":""}</small><b class="nm">${by[k]?f0(by[k]):""}</b></div>`}
+h+=`</div><div class="mu" style="margin-top:8px">${t("calCap")} · ${lim>0?t("calLim")+": <span class=\"nm\">"+fmt(lim)+"</span>":t("calNoInc")}</div><div class="lgd"><span><i class="ok"></i>${t("lgNo")}</span><span><i class="bad"></i>${t("lgOver")}</span><span>📌 ${t("lgDue")}</span></div>`;
+$("cal").innerHTML=h;
+const ups=S.debts.filter(d=>d.total-d.paid>0).map(d=>({d,k:dueK(d)})).filter(o=>o.k!=null).sort((a,b)=>a.k-b.k);
+$("dueL").innerHTML=`<div class="card"><h2>${t("dueH")}</h2>`+(ups.length?ups.map(o=>`<div class="row"><div><b>${esc(o.d.name)}</b><div class="mu">${o.d.due}</div></div><div style="text-align:end"><span class="nm">${fmt(o.d.total-o.d.paid)}</span><div class="mu"${o.k<0?' style="color:var(--er)"':""}>${when(o.k)}</div></div></div>`).join(""):`<span class="mu">${t("noDue")}</span>`)+"</div>"}
+function renderExtra(m,list,tot,inc){renderFc(m,list,tot,inc);renderCal();renderAlerts();renderWallet(m,list,inc);renderMM(m,list,tot);renderSankey(m,list,tot,inc);renderCaps(m,list);renderCapSet()}
+// voice-to-expense
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const VL={ar:"ar-SA",ma:"ar-MA",fr:"fr-FR",en:"en-US",es:"es-ES",zh:"zh-CN"};
+const AL={"التقدية":["تقدية","تقضية","نقدية","courses","alimentation","food","groceries","supermarche","comida","compras","سوق","بقالة","مواد غذائية","买菜","餐"],"الكراء":["كرا","كراء","loyer","rent","alquiler","房租"],"السلف":["سلف","credit","loan","prestamo","贷款"],"فواتير وتعبئة":["فاتورة","فواتير","تعبئة","recharge","facture","bill","topup","top-up","recarga","factura","话费","充值","كهرباء","ماء","انترنت","internet"],"طرونسبور/مازوط":["طرونسبور","مازوط","طاكسي","تاكسي","taxi","bus","transport","essence","carburant","fuel","gasoil","gasolina","petrol","tramway","train","بنزين","كازوال","打车","交通","油"],"صحة":["صحة","دواء","طبيب","مستشفى","pharmacie","medecin","sante","health","doctor","medicine","farmacia","salud","医","药"],"مناسبات":["مناسبة","مناسبات","عرس","هدية","cadeau","gift","evenement","fete","regalo","evento","礼"],"مقهى وترفيه":["قهوة","مقهى","ترفيه","سينما","مطعم","cafe","coffee","cinema","loisir","restaurant","咖啡","电影"],"تسديد ديون":["دين","ديون","remboursement","debt","deuda","还债"],"ادخار":["ادخار","حصالة","epargne","savings","ahorro","储蓄"]};
+const dg=s=>s.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/٫/g,".").replace(/٬/g,"");
+function parseAmt(txt){const s=dg(txt).replace(/(\d)\s*[,،]\s*(\d)/g,"$1.$2"),m=s.match(/\d+(?:\.\d+)?/);return m?+m[0]:0}
+function lev(a,b){const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];for(let j=1;j<=b.length;j++)d[i][j]=i?0:j}
+for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+function guess(txt){const T=nz(dg(txt)),words=T.split(/[^\p{L}\p{N}]+/u).filter(Boolean),cands=[];let best=null,bl=0;
+allCats().forEach(c=>{const k=c[0],i=KS.indexOf(k),cu=S.custom.find(x=>x.key===k);
+(AL[k]||[]).concat([k,FR[k],cu&&cu.ar,cu&&cu.fr],i>=0?[CNX.en[i],CNX.es[i],CNX.zh[i]]:[]).filter(Boolean).map(nz).filter(a=>a.length>1||/[\u4e00-\u9fff]/.test(a)).forEach(a=>cands.push([k,a]))});
+cands.forEach(([k,a])=>{if(T.includes(a)&&a.length>bl){best=k;bl=a.length}});if(best)return best;
+let bd=9;cands.forEach(([k,a])=>{if(a.length<4)return;words.forEach(w=>{if(w.length<4)return;const d=lev(w,a);if(d<=(a.length>=7?2:1)&&d<bd){bd=d;best=k}})});return best}
+function toast(msg,undo){const e=$("toast");e.innerHTML=esc(msg)+(undo?` <button data-undo="${undo}">${t("vUndo")}</button>`:"");e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,6000)}
+let rec=null;
+$("bMic").onclick=()=>{if(!SR)return toast(t("vNo"));if(rec){rec.stop();return}
+rec=new SR();rec.lang=VL[lang];rec.interimResults=false;rec.maxAlternatives=3;$("bMic").classList.add("on");toast(t("vListen"));
+rec.onresult=e=>{const alts=Array.from(e.results[0]);let txt=alts[0].transcript,a=0;for(const x of alts){const v=parseAmt(x.transcript);if(v>0){txt=x.transcript;a=v;break}}
+if(!(a>0))return toast(t("vNoAmt")+" ("+txt+")");
+const g=guess(txt),cat=g||CATS[0][0],id=uid();S.exp.push({id,amount:a,cat,date:dd($("mon").value),note:txt.trim(),w:S.settings.lw||"cash"});save();render();toast("✅ "+fmt(a)+" · "+cn(cat)+(g?"":" "+t("vGuess")),id)};
+rec.onerror=e=>{if(e.error==="no-speech")toast(t("vNoAmt"));else if(e.error!=="aborted")toast(t("vErr")+" ("+e.error+")")};
+rec.onend=()=>{$("bMic").classList.remove("on");rec=null};
+try{rec.start()}catch(x){rec=null;$("bMic").classList.remove("on")}};
+$("toast").onclick=e=>{const id=e.target.dataset.undo;if(!id)return;S.exp=S.exp.filter(x=>x.id!==id);save();render();$("toast").hidden=true};
+
+// ===== v6: snowball, wallets, receivables, flow diagram, month-over-month
+let DM="owe";
+const f0=n=>(+n||0).toLocaleString(LOC[lang],{maximumFractionDigits:0});
+const fdate=d=>d.toLocaleDateString(WL[lang],{day:"numeric",month:"long",year:"numeric"});
+function addM(b,mf){const w=Math.floor(mf),t1=new Date(b.getFullYear(),b.getMonth()+w,1),dm=new Date(t1.getFullYear(),t1.getMonth()+1,0).getDate(),d=new Date(t1.getFullYear(),t1.getMonth(),Math.min(b.getDate(),dm));d.setDate(d.getDate()+Math.round((mf-w)*30));return d}
+function fillW(){["eW","xW"].forEach(id=>{const e=$(id),v=e.value||S.settings.lw||"cash";e.innerHTML=`<option value="cash">${t("wCash")}</option><option value="card">${t("wCard")}</option>`;e.value=v})}
+$("eW").onchange=$("xW").onchange=e=>{S.settings.lw=e.target.value;save()};
+document.body.addEventListener("change",e=>{if(e.target.id==="dfP"){S.settings.pay=Math.max(0,+e.target.value||0);save();render()}else if(e.target.id==="snow"){S.settings.snow=e.target.checked;save();render()}});
+function celebrate(msg){toast(msg);if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40";c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);
+const x=c.getContext("2d"),cols=["#10b981","#f5c542","#d4a017","#34d399","#ef4444","#3b82f6","#a855f7"],Q=Array.from({length:140},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:4+Math.random()*5,a:Math.random()*6,c:cols[Math.random()*cols.length|0]}));let n=0;
+(function f(){x.clearRect(0,0,c.width,c.height);Q.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.15;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);x.restore()});if(++n<150)requestAnimationFrame(f);else c.remove()})()}
+function renderDebts(){const lent=DM==="lent",L=lent?S.lent:S.debts,rm=d=>Math.max(d.total-d.paid,0),Pm=+S.settings.pay||0,now=new Date();
+document.querySelectorAll("#dm button").forEach(b=>b.classList.toggle("on",b.dataset.dm===DM));
+$("hD").textContent=t(lent?"addL":"addD");$("lT").textContent=t(lent?"lT":"dT");$("lP").textContent=t(lent?"lP":"dP");$("bAd").textContent=t(lent?"addLb":"addDb");$("dDuW").hidden=lent;
+const Rm=L.reduce((a,d)=>a+rm(d),0);let top;
+if(lent)top=`<div class="card"><h2>🟢 ${t("lTot")}</h2><b class="nm" style="font-size:1.4rem">${fmt(Rm)}</b></div>`;
+else top=`<div class="card df"><h2>🏁 ${t("dfH")}</h2>`+(!S.debts.length?`<span class="mu">${t("noDebt")}</span>`:Rm<=0?`<div class="big">${t("dfDone")}</div>`:Pm>0?`<div class="big nm">${fdate(addM(now,Rm/Pm))}</div><div class="mu">${t("dfIn").replace("#",Math.ceil(Rm/Pm))} · ${t("remain")}: <span class="nm">${fmt(Rm)}</span></div>`:`<div class="mu">${t("dfNeed")}</div>`)+`<div class="mi"><span class="mu">${t("dfPayL")}</span><input id="dfP" type="number" min="0" step="1" inputmode="decimal" style="width:100px;flex:none" value="${Pm||""}"></div><label class="sw"><input type="checkbox" id="snow"${S.settings.snow?" checked":""}> ${t("snow")}</label></div>`;
+$("dtop").innerHTML=top;
+const ord=L.slice();if(!lent&&S.settings.snow)ord.sort((a,b)=>(rm(a)<=0)-(rm(b)<=0)||rm(a)-rm(b));
+let cum=0,first=true;
+const cards=ord.map(d=>{const r=rm(d),q=d.total?Math.min(d.paid/d.total*100,100):0;let en="";
+if(!lent&&S.settings.snow&&r>0){cum+=r;en=`<div class="mu">${first?t("snowF")+" · ":""}${Pm>0?t("dfEnd")+" "+fdate(addM(now,cum/Pm)):""}</div>`;first=false}
+return `<div class="card"><div class="row" style="border:0;padding:0"><b>${lent?"🟢":"🔴"} ${esc(d.name)}</b><button class="btn d" data-${lent?"xl":"xd"}="${d.id}">${t("del")}</button></div>
+${d.note?`<div class="mu">📅 ${esc(d.note)}</div>`:""}${en}
+<div class="pb"><i style="width:${q}%;background:${q>=100?"var(--ok)":"var(--pr)"}"></i></div>
+<div class="row" style="border:0"><span>${t(lent?"lRem":"remain")}: <b>${fmt(r)}</b></span><span class="mu">${q.toFixed(0)}% ${t("of")} ${fmt(d.total)}</span></div>
+${r<=0?`<div class="mu">✅ ${t(lent?"lDone":"paid")}</div>`:""}
+<div class="mi"><input type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="${t(lent?"lPh":"payPh")}" id="p${d.id}"><button class="btn" data-${lent?"rcv":"pay"}="${d.id}">${t(lent?"lRecv":"pay")}</button></div>
+${lent?"":`<div class="mi"><span class="mu">${t("ifPay")}</span><input type="number" min="1" inputmode="decimal" data-calc="${d.id}"><span class="mu" id="c${d.id}">→ ${t("enter")}</span></div><div class="mi"><span class="mu">${t("dDue")}</span><input type="date" style="width:auto;flex:1" value="${d.due||""}" data-due="${d.id}"></div>`}</div>`});
+$("dl").innerHTML=cards.length?cards.join(""):`<div class="card mu">${t(lent?"lNone":"noDebt")}</div>`}
+function renderWallet(m,list,inc){
+const cash=S.wd.filter(x=>x.date.slice(0,7)<=m).reduce((a,x)=>a+x.amount,0)-S.exp.filter(x=>x.date.slice(0,7)<=m&&x.w==="cash").reduce((a,x)=>a+x.amount,0);
+const wm=S.wd.filter(x=>x.date.slice(0,7)===m),bank=inc-list.filter(x=>x.w!=="cash").reduce((a,x)=>a+x.amount,0)-wm.reduce((a,x)=>a+x.amount,0);
+const st=(l,v)=>`<div class="stat"><small>${t(l)}</small><b class="nm" style="color:${v<0?"var(--er)":"inherit"}">${fmt(v)}</b></div>`;
+$("wl").innerHTML=`<h2>${t("wH")}</h2><div class="grid" style="grid-template-columns:1fr 1fr">${st("wCash",cash)}${st("wBank",bank)}</div><div class="mi"><input id="wdA" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="${t("wdPh")}" style="width:auto;flex:1"><button class="btn" data-wd="1">${t("wdB")}</button></div>`+(wm.length?`<div class="mu" style="margin-top:6px">${t("wdH")}</div>`+wm.map(x=>`<div class="row"><span class="mu">${x.date}</span><span><span class="nm">${fmt(x.amount)}</span> <button class="btn d" data-xw="${x.id}">✕</button></span></div>`).join(""):"")}
+function renderMM(m,list,tot){const y=+m.slice(0,4),mo=+m.slice(5,7)-1,pd=new Date(y,mo-1,1),pm=pd.getFullYear()+"-"+String(pd.getMonth()+1).padStart(2,"0"),cur=today().slice(0,7),sm=a=>a.reduce((s2,x)=>s2+x.amount,0);
+const pl=S.exp.filter(x=>x.date.slice(0,7)===pm),full=sm(pl);let base=full,lab="mmFull";
+if(m===cur){const dy=String(new Date().getDate()).padStart(2,"0");base=sm(pl.filter(x=>x.date.slice(8,10)<=dy));lab="mmLast"}
+let h="<h2>"+t("mmH")+"</h2>";
+if(!(full>0))h+=`<span class="mu">${t("mmNone")}</span>`;
+else{const diff=tot-base,pc=base>0?Math.abs(diff)/base*100:0,same=base>0?pc<2:diff===0,txt=base>0?pc.toFixed(0)+"% ("+fmt(Math.abs(diff))+")":fmt(Math.abs(diff)),col=same?"var(--mu)":diff<0?"var(--ok)":pc>20?"var(--er)":"var(--or)";
+h+=`<div class="row" style="border:0;padding:0"><span>${t("mmThis")}</span><b class="nm">${fmt(tot)}</b></div><div class="row" style="border:0;padding:0"><span>${t(lab)}</span><b class="nm">${fmt(base)}</b></div>`+(m===cur?`<div class="row" style="border:0;padding:0"><span>${t("mmFull")}</span><b class="nm">${fmt(full)}</b></div>`:"")+`<div style="margin-top:8px;padding:10px;border-radius:12px;background:var(--bg);border:1px solid ${col};color:${col};font-weight:700">${t(same?"mmSame":diff<0?"mmLess":"mmMore").replace("#",txt)}</div>`}
+$("mm").innerHTML=h}
+function renderSankey(m,list,tot,inc){
+const GS=[["nec","#0ea5e9","nec"],["sav","#a855f7","sv"],["per","#f59e0b","pe"]],pal={};allCats().forEach(c=>pal[c[0]]=c[1]);
+const gv=GS.map(g=>({col:g[1],lb:t(g[2]),v:gsum(list,g[0]),cats:gk(g[0]).map(k=>({k,v:list.filter(x=>x.cat===k).reduce((a,x)=>a+x.amount,0)})).filter(c=>c.v>0)})).filter(g=>g.v>0);
+const rem=Math.max(inc-gv.reduce((a,g)=>a+g.v,0),0),mid=gv.concat(rem>0?[{col:"#10b981",lb:t("sR"),v:rem,cats:[]}]:[]),T=mid.reduce((a,g)=>a+g.v,0);
+if(!(T>0)||!gv.length){$("sk").innerHTML=`<span class="mu">${t("skNo")}</span>`;return}
+const right=[];gv.forEach((g,gi)=>g.cats.forEach(c=>right.push({k:c.k,v:c.v,gi})));
+const G=6,Hh=250,top=16,n=Math.max(mid.length,right.length),s1=(Hh-G*(n-1))/T,X1=4,X2=132,X3=254,W=10;
+let y=top;mid.forEach(g=>{g.y=y;g.h=g.v*s1;y+=g.h+G});y=top;right.forEach(r=>{r.y=y;r.h=r.v*s1;y+=r.h+G});
+const band=(xa,ya,xb,yb,h,c)=>{const xm=(xa+xb)/2;return `<path d="M${xa} ${ya}C${xm} ${ya},${xm} ${yb},${xb} ${yb}V${yb+h}C${xm} ${yb+h},${xm} ${ya+h},${xa} ${ya+h}Z" fill="${c}" opacity=".35"/>`};
+let p="",nd="",tx="",c1=top;
+mid.forEach(g=>{p+=band(X1+W,c1,X2,g.y,g.h,g.col);c1+=g.h});
+const cu=mid.map(g=>g.y);right.forEach(r=>{p+=band(X2+W,cu[r.gi],X3,r.y,r.h,mid[r.gi].col);cu[r.gi]+=r.h});
+nd+=`<rect x="${X1}" y="${top}" width="${W}" height="${T*s1}" fill="#047857"/>`;tx+=`<text x="${X1+W+4}" y="${top+12}">${esc(t("sI"))} ${f0(inc)}</text>`;
+let ly=-9,H=top+Hh+6;
+mid.forEach(g=>{nd+=`<rect x="${X2}" y="${g.y}" width="${W}" height="${g.h}" fill="${g.col}"/>`;ly=Math.max(g.y+g.h/2+3,ly+11);tx+=`<text x="${X2+W+4}" y="${ly}">${esc(g.lb)} ${f0(g.v)}</text>`});H=Math.max(H,ly+8);ly=-9;
+right.forEach(r=>{nd+=`<rect x="${X3}" y="${r.y}" width="${W}" height="${r.h}" fill="${pal[r.k]||"#64748b"}"/>`;let nm=cn(r.k);if(nm.length>11)nm=nm.slice(0,10)+"…";ly=Math.max(r.y+r.h/2+3,ly+11);tx+=`<text x="${X3+W+4}" y="${ly}">${esc(nm)} ${f0(r.v)}</text>`});H=Math.max(H,ly+8);
+$("sk").innerHTML=`<svg class="sk" viewBox="0 0 360 ${H}" style="width:100%;height:auto;direction:ltr" role="img">${p}${nd}${tx}</svg>`}
+
+// ===== v7: category caps, PIN lock, auto-deduct, backup reminder
+const catKeys=()=>allCats().map(c=>c[0]).filter(k=>k!=="الكراء/السلف"&&k!=="ادخار");
+function renderCaps(m,list){const C=S.settings.caps||{},ks=Object.keys(C).filter(k=>C[k]>0),sp={};list.forEach(x=>sp[x.cat]=(sp[x.cat]||0)+x.amount);
+let h="<h2>"+t("capH")+"</h2>";
+if(!ks.length)h+=`<span class="mu">${t("capNo")}</span>`;
+else h+=ks.map(k=>({k,q:(sp[k]||0)/C[k]*100})).sort((a,b)=>b.q-a.q).map(o=>{const k=o.k,sv=sp[k]||0,cp=C[k],q=o.q,col=q>100?"var(--er)":q>=80?"var(--wa)":"var(--ok)";
+return `<div class="row" style="border:0;padding:6px 0 0"><span>${esc(cn(k))}</span><b class="nm" style="color:${col}">${fmt(sv)} / ${fmt(cp)}</b></div><div class="pb"><i style="width:${Math.min(q,100)}%;background:${col}"></i></div>${q>100?`<div class="mu" style="color:var(--er);margin-top:-4px">${t("over")} ${fmt(sv-cp)}</div>`:""}`}).join("");
+$("cp").innerHTML=h}
+function renderCapSet(){const e=$("capL"),ks=catKeys(),sig=lang+curL()+ks.join("|");if(e.dataset.sig===sig)return;e.dataset.sig=sig;const C=S.settings.caps||{};
+e.innerHTML=ks.map(k=>`<div class="row"><span>${esc(cn(k))}</span><span class="mi" style="margin:0"><input type="number" min="0" step="1" inputmode="decimal" data-cap="${esc(k)}" value="${C[k]>0?C[k]:""}" placeholder="0" style="width:100px"><span class="mu">${esc(curL())}</span></span></div>`).join("")}
+document.body.addEventListener("change",e=>{const k=e.target.dataset.cap;if(k==null)return;const v=Math.max(0,+e.target.value||0);if(!S.settings.caps)S.settings.caps={};if(v>0)S.settings.caps[k]=v;else delete S.settings.caps[k];save();render()});
+// fixed costs: auto-deduct on the chosen day
+const fxX=()=>{const dy=Math.min(31,Math.max(0,Math.floor(+$("xD").value)||0)),td=today(),o={day:dy};if(dy>0&&dy<=+td.slice(8,10))o.last=td.slice(0,7);return o};
+let AN="";
+function autoFixed(){const td=today(),cm=td.slice(0,7),dn=+td.slice(8,10),dim=new Date(+td.slice(0,4),+td.slice(5,7),0).getDate(),done=[];
+S.fixed.forEach(x=>{const dy=+x.day;if(!(dy>0)||(x.last&&x.last>=cm))return;const eff=Math.min(dy,dim);if(dn<eff)return;
+S.exp.push({id:uid(),amount:x.amount,cat:x.cat,date:cm+"-"+String(eff).padStart(2,"0"),note:x.name,fx:true,w:x.w||"card",auto:true});x.last=cm;done.push(x.name)});
+if(done.length){save();AN=esc(t("afN").replace("#",done.length))+" "+esc(done.join(", "))}}
+// notices: auto-deduct + weekly backup reminder
+const isoD=(a,b)=>{const p=q=>{const z=q.split("-");return new Date(+z[0],+z[1]-1,+z[2])};return Math.round((p(b)-p(a))/864e5)};
+function renderNotes(){let h="";if(AN)h+=`<div class="al ok">${AN}<button class="ic" data-dism="1" aria-label="close">✕</button></div>`;
+const has=S.exp.length||S.debts.length||S.lent.length||S.goals.length||S.fixed.length,d=isoD(U.lastBak||U.since||today(),today());
+if(has&&d>=7&&U.snz!==today())h+=`<div class="al">${esc(t("bkMsg").replace("#",d))}<div class="mi"><button class="btn" data-bk="1">${t("bkNow")}</button><button class="btn g" data-bkl="1">${t("bkLater")}</button></div></div>`;
+$("nt").innerHTML=h}
+$("nt").onclick=e=>{const d=e.target.dataset;if(d.dism){AN="";renderNotes()}else if(d.bk)$("bBak").click();else if(d.bkl){U.snz=today();su();renderNotes()}};
+// PIN lock
+async function hp(pin,salt,fb){const d=salt+":"+pin;if(!fb&&window.crypto&&crypto.subtle){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(d));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}let h=5381;for(const c of d)h=((h<<5)+h+c.charCodeAt(0))|0;return"f"+h}
+const pinOk=async v=>!!U.pin&&/^\d{4}$/.test(v)&&await hp(v,U.pin.s,U.pin.h[0]==="f")===U.pin.h;
+let PI="",pinFail=0,pinBlock=0,hid=0;
+function lockDots(){$("lkD").innerHTML=[0,1,2,3].map(i=>`<i class="${i<PI.length?"on":""}"></i>`).join("")}
+function lockUI(){document.body.classList.add("locked");$("lock").hidden=false;$("lkI").src=ICON;PI="";$("lkM").textContent="";lockDots()}
+function unlockUI(){document.body.classList.remove("locked");$("lock").hidden=true}
+$("kp").onclick=async e=>{const k=e.target.dataset.k;if(k==null)return;if(Date.now()<pinBlock){$("lkM").textContent=t("pinWait");return}
+if(k==="b")PI=PI.slice(0,-1);else if(PI.length<4)PI+=k;lockDots();
+if(PI.length===4){const v=PI,ok=await pinOk(v);PI="";if(ok){pinFail=0;unlockUI()}else{pinFail++;$("lkM").textContent=t("pinWrong");$("lkD").classList.add("shake");setTimeout(()=>$("lkD").classList.remove("shake"),350);if(pinFail>=5){pinFail=0;pinBlock=Date.now()+30000;$("lkM").textContent=t("pinWait")}}lockDots()}};
+$("lkF").onclick=()=>{if(!confirm(t("pinForgotQ"))||!confirm(t("rstQ2")))return;delete U.pin;su();S=mig(dflt());save();unlockUI();applyLang();render()};
+document.addEventListener("visibilitychange",()=>{if(document.hidden){hid=Date.now();return}if(U.pin&&hid&&Date.now()-hid>60000)lockUI();hid=0;autoFixed();render();renderNotes()});
+const p4=v=>/^\d{4}$/.test(v);
+function renderPin(){const on=!!U.pin;$("pinS").textContent=on?t("pinIs"):"";$("pCurW").hidden=!on;$("pOn").hidden=on;$("pChg").hidden=!on;$("pOff").hidden=!on;["pCur","pN","pC"].forEach(i=>$(i).value="")}
+async function newPin(){const a=$("pN").value,b=$("pC").value;if(!p4(a)){alert(t("pinBad4"));return false}if(a!==b){alert(t("pinMis"));return false}const sl=Math.random().toString(36).slice(2);U.pin={s:sl,h:await hp(a,sl)};su();return true}
+$("pOn").onclick=async()=>{if(await newPin()){renderPin();alert(t("pinSet"))}};
+$("pChg").onclick=async()=>{if(!await pinOk($("pCur").value))return alert(t("pinWrong"));if(await newPin()){renderPin();alert(t("pinSet"))}};
+$("pOff").onclick=async()=>{if(!await pinOk($("pCur").value))return alert(t("pinWrong"));delete U.pin;su();renderPin();alert(t("pinGone"))};
+
+// PWA: embedded icon + manifest (generated at runtime, no external files)
+const ICON="data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#10b981'/><stop offset='1' stop-color='#064e3b'/></linearGradient><linearGradient id='o' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#fde68a'/><stop offset='1' stop-color='#d4a017'/></linearGradient></defs><rect width='512' height='512' rx='112' fill='url(#g)'/><circle cx='256' cy='256' r='172' fill='none' stroke='url(#o)' stroke-width='18'/><text x='256' y='304' font-size='168' font-weight='800' text-anchor='middle' fill='url(#o)' font-family='Arial,Helvetica,sans-serif'>FP</text><path d='M150 352h212' stroke='url(#o)' stroke-width='12' stroke-linecap='round'/></svg>");
+(function(){const add=(r,h,x)=>{const l=document.createElement("link");l.rel=r;l.href=h;if(x)l.type=x;document.head.appendChild(l)};
+add("icon",ICON,"image/svg+xml");const img=new Image();
+img.onload=()=>{const mk=s=>{const c=document.createElement("canvas");c.width=c.height=s;c.getContext("2d").drawImage(img,0,0,s,s);return c.toDataURL("image/png")};
+const ic=[{src:ICON,sizes:"any",type:"image/svg+xml",purpose:"any"}];let p=null;
+try{p=mk(192);ic.unshift({src:p,sizes:"192x192",type:"image/png"},{src:mk(512),sizes:"512x512",type:"image/png",purpose:"any maskable"});add("apple-touch-icon",p)}catch(e){}
+const man={name:"FlousPay",short_name:"FlousPay",display:"standalone",orientation:"portrait",start_url:location.href.split("#")[0],background_color:"#f4f6f5",theme_color:"#047857",icons:ic};
+try{add("manifest",URL.createObjectURL(new Blob([JSON.stringify(man)],{type:"application/manifest+json"})))}catch(e){}};
+img.src=ICON})();
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
+
+$("lg").src=ICON;if(!U.since){U.since=today();su()}autoFixed();save();applyLang();ui();render();if(U.pin)lockUI();
+</script>
+</body>
+</html>
